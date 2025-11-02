@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CareerPath SA – Your Future Starts Here</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --c-healthcare:#dc2626;--c-tech:#1e40af;--c-business:#7c3aed;--c-education:#059669;
+      --c-engineering:#ea580c;--c-creative:#db2777;--c-science:#16a34a;--c-tourism:#0ea5e9;--c-agriculture:#ca8a04;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;font-family:Inter,system-ui;}
+    body{background:#f8fafc;color:#111;line-height:1.5;}
+    
+    /* Initial Welcome Screen */
+    .initial-welcome {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: linear-gradient(135deg, #4c66e4 0%, #3a4b92 100%); 
+      color: white;
+      z-index: 1000;
+      padding: 2rem;
+    }
+    .initial-welcome h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      margin-bottom: 0.5rem;
+      font-weight: 700;
+    }
+    .initial-welcome p {
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      margin-bottom: 2.5rem;
+      max-width: 600px;
+      opacity: 0.9;
+    }
+    .start-btn {
+      background: #00ffaa;
+      color: #111;
+      padding: 1rem 2.5rem;
+      font-size: 1.25rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(0, 255, 170, 0.4);
+      transition: transform 0.2s, background 0.2s;
+    }
+    .start-btn:hover {
+      background: #00e698;
+      transform: translateY(-2px);
+    }
+
+    /* Main App Styles */
+    header{background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.06);}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 2rem;}
+    .nav-brand h1{font-size:1.5rem;color:#111;}
+    .nav-brand span{font-size:.875rem;color:#555;}
+    .hero{padding:4rem 2rem;text-align:center;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:#fff;}
+    .hero h1{font-size:2.25rem;margin-bottom:1rem;}
+    .hero p{font-size:1.125rem;opacity:.9;margin-bottom:2rem;}
+    .search-container{display:flex;justify-content:center;margin-bottom:2rem;}
+    .search-box{display:flex;max-width:500px;width:100%;background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.1);}
+    .search-box input{flex:1;border:none;padding:.75rem 1rem;font-size:1rem;}
+    .search-box button{background:#0077ff;color:#fff;border:none;padding:0 1rem;cursor:pointer;}
+
+    /* Enhanced Quiz Section */
+    .quiz-section{background:#fff;padding:2rem;margin:2rem auto 0;max-width:900px;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.08);}
+    .quiz-section h2{margin-bottom:1.5rem;text-align:center;}
+    .quiz-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;}
+    label{font-weight:600;margin-top:1rem;display:block;}
+    select{width:100%;padding:.6rem;font-size:1rem;margin-top:.25rem;}
+    .quiz-section button{margin-top:2rem;width:100%;padding:.75rem;font-size:1rem;background:#0077ff;color:#fff;border:none;border-radius:6px;cursor:pointer;}
+    .quiz-section button:hover{background:#005fd1;}
+
+    /* Quiz Progress */
+    .quiz-progress {
+      margin-bottom: 2rem;
+    }
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: #e5e7eb;
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 0.5rem;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(135deg, #0077ff, #005fd1);
+      transition: width 0.3s ease;
+      width: 0%;
+    }
+    .progress-text {
+      font-size: 0.875rem;
+      color: #666;
+      text-align: center;
+      display: block;
+    }
+
+    /* Career Cards with Enhanced Features */
+    .container{max-width:1100px;margin:auto;padding:2rem;}
+    .category-filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:2rem;justify-content:center;}
+    .filter-btn{background:#e5e7eb;border:none;padding:.5rem 1rem;border-radius:6px;cursor:pointer;font-weight:500;}
+    .filter-btn.active{background:#0077ff;color:#fff;}
+    .careers-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem;}
+    .career-card{border-radius:12px;padding:1.25rem;color:#fff;cursor:pointer;transition:transform .2s;position:relative;}
+    .career-card:hover{transform:translateY(-4px);}
+    .career-card-header{display:flex;align-items:center;gap:.75rem;margin-bottom:.75rem;}
+    .career-icon{font-size:2rem;}
+    .career-card-body{font-size:.95rem;}
+    .career-tags{display:flex;flex-wrap:wrap;gap:.25rem;margin:.75rem 0;}
+    .career-tag{background:rgba(255,255,255,.25);padding:.25rem .5rem;border-radius:4px;font-size:.75rem;}
+    .salary-range{font-weight:600;font-size:.875rem;margin-top:.5rem;}
+    
+    /* Career Card Actions */
+    .career-card-actions {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+    .save-btn, .compare-btn {
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.875rem;
+      transition: all 0.2s;
+      flex: 1;
+    }
+    .save-btn {
+      background: #f3f4f6;
+      color: #374151;
+    }
+    .save-btn.saved {
+      background: #10b981;
+      color: white;
+    }
+    .compare-btn {
+      background: #f3f4f6;
+      color: #374151;
+    }
+    .compare-btn.added {
+      background: #3b82f6;
+      color: white;
+    }
+
+    /* Compatibility Badge */
+    .compatibility-badge {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: rgba(255,255,255,0.9);
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: #111;
+    }
+
+    /* Compare Section */
+    .compare-section {
+      background: #fff;
+      padding: 2rem;
+      margin: 2rem auto;
+      max-width: 1100px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,.08);
+    }
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin: 1.5rem 0;
+    }
+    .compare-card {
+      border: 2px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 1.5rem;
+      background: #fafafa;
+    }
+    .compare-actions {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    /* Quick Facts */
+    .quick-facts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    .fact-card {
+      background: #fff;
+      padding: 1rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,.05);
+      text-align: center;
+    }
+    .fact-card h4 {
+      margin-bottom: 0.5rem;
+      font-size: 0.875rem;
+      color: #666;
+    }
+
+    /* Career Progression */
+    .career-progression {
+      margin: 2rem 0;
+    }
+    .progression-track {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 1rem;
+    }
+    .progression-step {
+      flex: 1;
+      text-align: center;
+      padding: 1rem;
+      background: #f8fafc;
+      border-radius: 8px;
+      margin: 0 0.5rem;
+    }
+    .progression-step:first-child { margin-left: 0; }
+    .progression-step:last-child { margin-right: 0; }
+
+    /* Enhanced Career Detail */
+    .no-results{text-align:center;padding:3rem;}
+    .career-detail{padding:2rem;max-width:900px;margin:auto;}
+    .back-btn{background:#e5e7eb;border:none;padding:.5rem 1rem;border-radius:6px;cursor:pointer;margin-bottom:1rem;}
+    .career-header{color:#fff;padding:2rem;border-radius:12px;margin-bottom:2rem;text-align:center;}
+    .career-info-grid{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));}
+    .info-card{background:#fff;border-radius:8px;padding:1.25rem;box-shadow:0 2px 6px rgba(0,0,0,.05);}
+    .info-card h3{margin-bottom:.75rem;}
+    .info-card ul{padding-left:1.25rem;}
+    .footer{text-align:center;padding:2rem;font-size:.875rem;color:#555;}
+
+    /* Advanced Filters */
+    .advanced-filters {
+      background: #fff;
+      padding: 1.5rem;
+      border-radius: 8px;
+      margin: 1rem 0;
+      box-shadow: 0 2px 4px rgba(0,0,0,.05);
+    }
+    .filter-group {
+      margin-bottom: 1rem;
+    }
+    .filter-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+    }
+    .range-inputs {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+    .range-inputs input {
+      flex: 1;
+      padding: 0.5rem;
+      border: 1px solid #d1d5db;
+      border-radius: 4px;
+    }
+
+    /* Sorting */
+    .sort-options {
+      display: flex;
+      gap: 0.5rem;
+      margin: 1rem 0;
+      justify-content: flex-end;
+    }
+    .sort-btn {
+      background: #f3f4f6;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.875rem;
+    }
+    .sort-btn.active {
+      background: #0077ff;
+      color: white;
+    }
+
+    @media(max-width:600px){
+      .hero h1{font-size:1.75rem;}
+      .quiz-section{margin:1rem;}
+      .quiz-grid{grid-template-columns:1fr;}
+      .careers-grid{grid-template-columns:1fr;}
+      .progression-track{flex-direction:column;gap:1rem;}
+      .sort-options{justify-content:center;}
+    }
+
+    /* Accessibility */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .skip-link {
+      position: absolute;
+      top: -40px;
+      left: 6px;
+      background: #0077ff;
+      color: white;
+      padding: 8px;
+      border-radius: 4px;
+      z-index: 10000;
+      text-decoration: none;
+    }
+    .skip-link:focus {
+      top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <a href="#mainAppContent" class="skip-link">Skip to main content</a>
+
+  <!-- Initial Welcome Screen -->
+  <section class="initial-welcome" id="initialWelcomeScreen">
+    <h1>Welcome to CareerPath SA</h1>
+    <p>Your comprehensive guide to South Africa's most promising career opportunities. Find your match through our quick quiz and detailed career profiles.</p>
+    <button class="start-btn" id="startAppButton">Start Your Discovery</button>
+  </section>
+
+  <!-- Main App Content -->
+  <div id="mainAppContent" style="display: none;">
+    <header class="header">
+      <nav class="nav">
+        <div class="nav-brand">
+          <h1>CareerPath SA</h1>
+          <span>Your Future Starts Here</span>
+        </div>
+      </nav>
+    </header>
+
+    <main role="main">
+      <section class="hero" id="heroSection">
+        <div class="hero-content">
+          <h1>Discover Your Perfect Career Path</h1>
+          <p>Answer 8 quick questions and filter careers instantly</p>
+          <div class="search-container">
+            <div class="search-box">
+              <input type="text" id="searchInput" placeholder="Search for careers (e.g., doctor, engineer, teacher...)">
+              <button class="search-btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Compare Section -->
+      <section class="compare-section" id="compareSection" style="display:none;">
+        <div class="container">
+          <h2>Compare Careers</h2>
+          <div id="compareContainer" class="compare-grid"></div>
+          <div class="compare-actions">
+            <button class="back-btn" onclick="hideComparison()">← Back to Careers</button>
+            <button class="clear-compare" onclick="clearComparison()" style="background:#ef4444;color:white;border:none;padding:0.5rem 1rem;border-radius:6px;cursor:pointer;">Clear All</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8-QUESTION QUIZ -->
+      <section class="quiz-section" aria-labelledby="careerQuizHeading">
+        <h2 id="careerQuizHeading">Answer 8 quick questions to find your match</h2>
+        
+        <!-- Quiz Progress -->
+        <div class="quiz-progress">
+          <div class="progress-bar">
+            <div class="progress-fill" id="quizProgress"></div>
+          </div>
+          <span class="progress-text">Question <span id="currentQuestion">1</span> of 8</span>
+        </div>
+
+        <form id="quizForm">
+          <div class="quiz-grid">
+            <div>
+              <label>1. Favourite subject?</label>
+              <select name="subject" required>
+                <option value="math">Mathematics</option>
+                <option value="science">Physical Sciences</option>
+                <option value="life-science">Life Sciences</option>
+                <option value="accounting">Accounting</option>
+                <option value="languages">Languages</option>
+                <option value="art">Visual Art</option>
+                <option value="it">Information Technology</option>
+                <option value="business">Business Studies</option>
+                <option value="geography">Geography</option>
+                <option value="history">History</option>
+              </select>
+            </div>
+            <div>
+              <label>2. Preferred work setting?</label>
+              <select name="setting" required>
+                <option value="office">Office / Corporate</option>
+                <option value="outdoors">Outdoors / Field work</option>
+                <option value="lab">Laboratory / Research</option>
+                <option value="hospital">Hospital / Clinic</option>
+                <option value="school">School / University</option>
+                <option value="studio">Studio / Workshop</option>
+                <option value="remote">Remote / Home</option>
+                <option value="site">Construction Site</option>
+              </select>
+            </div>
+            <div>
+              <label>3. Preferred work style?</label>
+              <select name="style" required>
+                <option value="team">Team collaboration</option>
+                <option value="solo">Independent work</option>
+                <option value="lead">Leading others</option>
+                <option value="client">Client-facing</option>
+                <option value="hands">Hands-on practical</option>
+                <option value="analytical">Analytical / Research</option>
+                <option value="creative">Creative / Artistic</option>
+                <option value="routine">Structured routine</option>
+              </select>
+            </div>
+            <div>
+              <label>4. Strongest skills?</label>
+              <select name="skills" required>
+                <option value="problem">Problem solving</option>
+                <option value="communication">Communication</option>
+                <option value="creativity">Creativity</option>
+                <option value="leadership">Leadership</option>
+                <option value="technical">Technical / IT</option>
+                <option value="numerical">Numerical / Data</option>
+                <option value="empathy">Empathy / Caring</option>
+                <option value="precision">Precision / Detail</option>
+              </select>
+            </div>
+            <div>
+              <label>5. Interest area?</label>
+              <select name="interest" required>
+                <option value="health">Health & Medicine</option>
+                <option value="tech">Technology & IT</option>
+                <option value="business">Business & Finance</option>
+                <option value="education">Education & Training</option>
+                <option value="design">Design & Creativity</option>
+                <option value="science">Science & Research</option>
+                <option value="construction">Construction & Engineering</option>
+                <option value="social">Social Impact & Community</option>
+                <option value="tourism">Tourism & Hospitality</option>
+                <option value="agriculture">Agriculture & Environment</option>
+              </select>
+            </div>
+            <div>
+              <label>6. Preferred income level?</label>
+              <select name="income" required>
+                <option value="modest">Modest but stable (R200k-R500k)</option>
+                <option value="comfortable">Comfortable (R500k-R1M)</option>
+                <option value="high">High earning (R1M-R2M)</option>
+                <option value="very-high">Very high (R2M+)</option>
+                <option value="flexible">Flexible / Variable</option>
+              </select>
+            </div>
+            <div>
+              <label>7. Study commitment?</label>
+              <select name="study" required>
+                <option value="diploma">Diploma (1-2 years)</option>
+                <option value="degree">Bachelor's Degree (3-4 years)</option>
+                <option value="honours">Honours + Master's (5-6 years)</option>
+                <option value="professional">Professional exams (articles, boards)</option>
+                <option value="portfolio">Portfolio / Self-taught</option>
+              </select>
+            </div>
+            <div>
+              <label>8. Core value?</label>
+              <select name="values" required>
+                <option value="helping">Helping others</option>
+                <option value="innovation">Innovation & creativity</option>
+                <option value="security">Financial security</option>
+                <option value="recognition">Status & recognition</option>
+                <option value="balance">Work-life balance</option>
+                <option value="autonomy">Independence & autonomy</option>
+                <option value="challenge">Intellectual challenge</option>
+                <option value="stability">Job stability</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit">Find My Careers</button>
+        </form>
+      </section>
+
+      <!-- CAREER GRID -->
+      <section class="careers-section" id="careersListSection">
+        <div class="container">
+          <!-- Sorting Options -->
+          <div class="sort-options">
+            <button class="sort-btn active" data-sort="relevance">Best Match</button>
+            <button class="sort-btn" data-sort="salary">Highest Salary</button>
+            <button class="sort-btn" data-sort="demand">High Demand</button>
+            <button class="sort-btn" data-sort="study">Quickest to Start</button>
+          </div>
+
+          <!-- Advanced Filters -->
+          <div class="advanced-filters">
+            <h3>Advanced Filters</h3>
+            <div class="filter-group">
+              <label>Salary Range (per year)</label>
+              <div class="range-inputs">
+                <input type="number" id="minSalary" placeholder="Min" min="0" max="5000000">
+                <span>to</span>
+                <input type="number" id="maxSalary" placeholder="Max" min="0" max="5000000">
+              </div>
+            </div>
+            <div class="filter-group">
+              <label>Study Duration</label>
+              <select id="studyDuration">
+                <option value="any">Any duration</option>
+                <option value="short">1-2 years</option>
+                <option value="medium">3-4 years</option>
+                <option value="long">5+ years</option>
+              </select>
+            </div>
+            <button id="applyFilters" style="background:#0077ff;color:white;border:none;padding:0.5rem 1rem;border-radius:6px;cursor:pointer;">Apply Filters</button>
+          </div>
+
+          <div class="category-filters">
+            <button class="filter-btn active" data-category="all">All Careers</button>
+            <button class="filter-btn" data-category="healthcare">Healthcare</button>
+            <button class="filter-btn" data-category="technology">Technology</button>
+            <button class="filter-btn" data-category="business">Business</button>
+            <button class="filter-btn" data-category="education">Education</button>
+            <button class="filter-btn" data-category="engineering">Engineering</button>
+            <button class="filter-btn" data-category="science">Science</button>
+            <button class="filter-btn" data-category="creative">Creative</button>
+            <button class="filter-btn" data-category="tourism">Tourism</button>
+            <button class="filter-btn" data-category="agriculture">Agriculture</button>
+          </div>
+          <div id="careersContainer" class="careers-grid"></div>
+          <div id="noResults" class="no-results" style="display:none;">
+            <h3>No careers found</h3>
+            <p>Try adjusting your search or browse our categories above</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="career-detail" id="careerDetailSection" style="display:none;"></section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <p>© 2025 CareerPath SA. Empowering South African students to build their future.</p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    /* ====================  ENHANCED CAREER DATA (80+ Careers)  ==================== */
+    const careersData = [
+      // ===================================
+      // 1. HEALTHCARE (10 careers)
+      // ===================================
+      {id:"doctor",title:"Medical Doctor",category:"healthcare",icon:"🩺",description:"Diagnose and treat illnesses, injuries, and medical conditions to improve patient health.",tags:["Medicine","Patient Care","Surgery","High Earning"],salaryRange:"R800,000 - R2,500,000+/year",requirements:["Bachelor of Medicine and Bachelor of Surgery (MBChB) - 6 years","Complete internship (2 years)","Community service (1 year)","Specialization (optional, 3-5 years)"],universities:["University of Cape Town (UCT)","University of the Witwatersrand (Wits)","University of Pretoria","Stellenbosch University","University of KwaZulu-Natal"],subjects:["Mathematics (minimum 70%)","Physical Sciences (minimum 70%)","Life Sciences (minimum 70%)","English (minimum 60%)"],careerPath:["Complete matric with excellent grades","Apply for MBChB degree","Complete 6-year medical degree","Complete 2-year internship","Complete 1-year community service","Register with HPCSA","Optional: Specialize in chosen field"],workEnvironment:"Hospitals, clinics, private practice, community health centers",progression:[{role:"Intern Doctor",experience:"1-2 years",salary:"R400k-R600k"},{role:"Medical Officer",experience:"3-5 years",salary:"R600k-R900k"},{role:"Specialist",experience:"6-10 years",salary:"R1.2M-R2M"},{role:"Consultant",experience:"10+ years",salary:"R2M+"}],demand:"high",studyYears:6,relatedCareers:["nurse","physiotherapist","psychologist"]},
+      {id:"nurse",title:"Professional Nurse",category:"healthcare",icon:"👩‍⚕️",description:"Provide patient care, administer treatments, and support healthcare teams.",tags:["Patient Care","Medical","Compassion","Stability"],salaryRange:"R200,000 - R600,000/year",requirements:["Diploma in Nursing (3 years)","Bachelor of Nursing Science (4 years)","Complete practical training","Register with SANC"],universities:["University of Cape Town (UCT)","University of the Witwatersrand (Wits)","University of Pretoria","Nelson Mandela University","Nursing colleges nationwide"],subjects:["Mathematics (minimum 50%)","Physical Sciences (minimum 50%)","Life Sciences (minimum 50%)","English (minimum 50%)"],careerPath:["Complete matric with required subjects","Apply for nursing program","Complete theoretical and practical training","Register with SANC","Work in various healthcare settings","Specialize in chosen field","Consider advanced degrees"],workEnvironment:"Hospitals, clinics, private practice, community health, schools",progression:[{role:"Student Nurse",experience:"0-1 years",salary:"R150k-R200k"},{role:"Staff Nurse",experience:"1-3 years",salary:"R200k-R350k"},{role:"Senior Nurse",experience:"3-5 years",salary:"R350k-R500k"},{role:"Nursing Manager",experience:"5+ years",salary:"R500k-R700k"}],demand:"high",studyYears:4,relatedCareers:["doctor","physiotherapist","dietitian"]},
+      {id:"paramedic",title:"Paramedic",category:"healthcare",icon:"🚑",description:"Provide emergency medical care and transportation to critically ill or injured patients.",tags:["Emergency","Medical","Fast-paced","Resilience"],salaryRange:"R180,000 - R450,000/year",requirements:["Diploma in Emergency Medical Care (3 years)","Register with HPCSA","Complete practical training"],universities:["Cape Peninsula University of Technology (CPUT)","Durban University of Technology (DUT)","University of Johannesburg (UJ)","Tshwane University of Technology (TUT)"],subjects:["Mathematics (minimum 50%)","Physical Sciences (minimum 50%)","Life Sciences (recommended)","English (minimum 50%)"],careerPath:["Complete matric with required subjects","Study Diploma in Emergency Medical Care","Complete practical training","Register with HPCSA","Work for ambulance services, hospitals, or industrial sites"],workEnvironment:"Ambulance services, hospitals, industrial sites, emergency response teams, fire departments",progression:[{role:"Student Paramedic",experience:"0-1 years",salary:"R150k-R200k"},{role:"Paramedic",experience:"1-3 years",salary:"R200k-R300k"},{role:"Senior Paramedic",experience:"3-5 years",salary:"R300k-R400k"},{role:"Operations Manager",experience:"5+ years",salary:"R400k-R550k"}],demand:"medium",studyYears:3,relatedCareers:["nurse","trauma-counsellor","emergency-medicine"]},
+      {id:"occupational-therapist",title:"Occupational Therapist",category:"healthcare",icon:"🧩",description:"Help patients develop, recover, and improve skills needed for daily living and working.",tags:["Rehabilitation","Therapy","Patient Care","Empathy"],salaryRange:"R280,000 - R650,000/year",requirements:["Bachelor of Occupational Therapy (4 years)","Complete community service (1 year)","Register with HPCSA"],universities:["University of Cape Town (UCT)","University of the Witwatersrand (Wits)","University of Pretoria","University of KwaZulu-Natal"],subjects:["Mathematics (minimum 60%)","Physical Sciences (minimum 60%)","Life Sciences (minimum 60%)","English (minimum 60%)"],careerPath:["Complete matric with strong science/maths marks","Study Bachelor of Occupational Therapy","Complete 4-year degree","Complete compulsory community service","Register with HPCSA","Work in hospitals, schools, or private practice"],workEnvironment:"Hospitals, rehabilitation centers, schools, mental health facilities, private practice",progression:[{role:"Community Service",experience:"0-1 years",salary:"R250k-R350k"},{role:"Occupational Therapist",experience:"1-3 years",salary:"R350k-R500k"},{role:"Senior Therapist",experience:"3-5 years",salary:"R500k-R650k"},{role:"Clinical Manager",experience:"5+ years",salary:"R650k-R850k"}],demand:"medium",studyYears:4,relatedCareers:["physiotherapist","speech-therapist","rehabilitation-counselor"]},
+      {id:"medical-scientist",title:"Medical Scientist",category:"healthcare",icon:"🔬",description:"Conduct research and laboratory tests to improve disease diagnosis and treatment.",tags:["Research","Laboratory","Science","Analysis"],salaryRange:"R350,000 - R800,000/year",requirements:["Bachelor of Science in Medical Sciences (3 years)","Honours degree (1 year)","Master's degree (2 years, often required)","Laboratory experience"],universities:["University of Cape Town (UCT)","University of the Witwatersrand (Wits)","University of Pretoria","Stellenbosch University"],subjects:["Mathematics (minimum 70%)","Physical Sciences (minimum 70%)","Life Sciences (minimum 70%)","English (minimum 60%)"],careerPath:["Complete matric with strong science and maths","Study BSc Medical Sciences","Complete Honours degree","Complete Master's degree","Gain laboratory experience","Apply for research or diagnostic positions"],workEnvironment:"Research institutions, diagnostic laboratories, pharmaceutical companies, universities",progression:[{role:"Research Assistant",experience:"0-2 years",salary:"R300k-R400k"},{role:"Medical Scientist",experience:"2-4 years",salary:"R400k-R550k"},{role:"Senior Scientist",experience:"4-6 years",salary:"R550k-R700k"},{role:"Laboratory Manager",experience:"6+ years",salary:"R700k-R900k"}],demand:"medium",studyYears:5,relatedCareers:["pathologist","biotechnologist","clinical-researcher"]},
+      {id:"health-informatics",title:"Health Informatics Specialist",category:"healthcare",icon:"💻",description:"Manage and analyze healthcare data to improve patient care and healthcare systems.",tags:["Technology","Data Analysis","Healthcare","Innovation"],salaryRange:"R400,000 - R900,000/year",requirements:["Bachelor's degree in Health Informatics, IT, or Healthcare","Knowledge of healthcare systems and data management","Technical and analytical skills"],universities:["University of Pretoria","University of the Witwatersrand (Wits)","University of Cape Town (UCT)","UNISA"],subjects:["Mathematics (minimum 60%)","Information Technology (recommended)","Life Sciences (recommended)","English (minimum 60%)"],careerPath:["Complete matric with strong maths/IT","Study health informatics or related field","Gain healthcare industry experience","Develop data analysis skills","Apply for health informatics positions","Specialize in specific healthcare systems"],workEnvironment:"Hospitals, healthcare organizations, government health departments, health tech companies",progression:[{role:"Health Data Analyst",experience:"0-2 years",salary:"R350k-R500k"},{role:"Health Informatics Specialist",experience:"2-4 years",salary:"R500k-R700k"},{role:"Senior Specialist",experience:"4-6 years",salary:"R700k-R900k"},{role:"Health IT Director",experience:"6+ years",salary:"R900k-R1.2M"}],demand:"high",studyYears:4,relatedCareers:["data-scientist","health-administrator","medical-records"]},
+      {id:"clinical-engineer",title:"Clinical Engineer",category:"healthcare",icon:"⚕️",description:"Design, develop, and maintain medical equipment and technology for healthcare facilities.",tags:["Engineering","Medical Technology","Innovation","Technical"],salaryRange:"R450,000 - R950,000/year",requirements:["Bachelor of Engineering in Biomedical Engineering (4 years)","Knowledge of medical equipment and regulations","Technical and problem-solving skills"],universities:["University of Cape Town (UCT)","University of the Witwatersrand (Wits)","University of Pretoria","Stellenbosch University"],subjects:["Mathematics (minimum 70%)","Physical Sciences (minimum 70%)","Life Sciences (recommended)","English (minimum 60%)"],careerPath:["Complete matric with strong maths and science","Study Biomedical Engineering","Gain experience with medical equipment","Apply for clinical engineering positions","Develop specialized expertise in medical technology"],workEnvironment:"Hospitals, medical equipment manufacturers, research institutions, healthcare technology companies",progression:[{role:"Biomedical Technician",experience:"0-2 years",salary:"R350k-R500k"},{role:"Clinical Engineer",experience:"2-4 years",salary:"R500k-R700k"},{role:"Senior Clinical Engineer",experience:"4-6 years",salary:"R700k-R900k"},{role:"Medical Technology Manager",experience:"6+ years",salary:"R900k-R1.2M"}],demand:"medium",studyYears:4,relatedCareers:["medical-device-designer","healthcare-technology","biomedical-researcher"]},
+      {id:"community-health",title:"Community Health Worker",category:"healthcare",icon:"🏘️",description:"Provide basic health education and services in communities to promote wellness and prevent disease.",tags:["Community","Education","Prevention","Outreach"],salaryRange:"R120,000 - R300,000/year",requirements:["Certificate in Community Health Work (1 year)","Diploma in Community Health (2 years)","Communication and interpersonal skills","Knowledge of local health issues"],universities:["Various TVET colleges","NGO training programs","Department of Health programs"],subjects:["English (minimum 50%)","Life Sciences (recommended)","Any other subjects"],careerPath:["Complete matric","Study community health certificate/diploma","Complete practical training","Apply for community health positions","Continue professional development"],workEnvironment:"Community clinics, NGOs, government health programs, rural health outreach, schools",progression:[{role:"Community Health Volunteer",experience:"0-1 years",salary:"R100k-R150k"},{role:"Community Health Worker",experience:"1-3 years",salary:"R150k-R220k"},{role:"Senior Health Worker",experience:"3-5 years",salary:"R220k-R300k"},{role:"Health Program Coordinator",experience:"5+ years",salary:"R300k-R450k"}],demand:"high",studyYears:1,relatedCareers:["public-health","health-educator","social-worker"]},
+      {id:"health-administrator",title:"Healthcare Administrator",category:"healthcare",icon:"📋",description:"Manage healthcare facilities and services to ensure efficient and effective patient care.",tags:["Management","Healthcare","Organization","Leadership"],salaryRange:"R350,000 - R900,000/year",requirements:["Bachelor's degree in Healthcare Administration, Business, or Public Health","Knowledge of healthcare systems and regulations","Management and organizational skills"],universities:["University of the Witwatersrand (Wits)","University of Pretoria","University of Cape Town (UCT)","UNISA"],subjects:["English (minimum 60%)","Mathematics (minimum 50%)","Business Studies (recommended)","Life Sciences (recommended)"],careerPath:["Complete matric with required subjects","Study healthcare administration or related field","Gain healthcare industry experience","Develop management skills","Apply for healthcare administration positions","Advance to senior management roles"],workEnvironment:"Hospitals, clinics, healthcare organizations, government health departments, medical practices",progression:[{role:"Administrative Assistant",experience:"0-2 years",salary:"R250k-R350k"},{role:"Healthcare Administrator",experience:"2-4 years",salary:"R350k-R550k"},{role:"Senior Administrator",experience:"4-6 years",salary:"R550k-R750k"},{role:"Healthcare Executive",experience:"6+ years",salary:"R750k-R1.1M"}],demand:"medium",studyYears:3,relatedCareers:["hospital-manager","health-policy","medical-practice-manager"]},
+      {id:"telehealth-specialist",title:"Telehealth Specialist",category:"healthcare",icon:"📱",description:"Facilitate remote healthcare services using digital technology and communication platforms.",tags:["Technology","Healthcare","Communication","Innovation"],salaryRange:"R300,000 - R700,000/year",requirements:["Background in healthcare, IT, or communications","Knowledge of telehealth platforms and regulations","Technical and communication skills"],universities:["Various universities with healthcare or IT programs","Specialized telehealth training programs"],subjects:["English (minimum 60%)","Information Technology (recommended)","Life Sciences (recommended)","Any other subjects"],careerPath:["Complete relevant education in healthcare or IT","Gain experience with telehealth platforms","Develop technical and communication skills","Apply for telehealth positions","Specialize in specific telehealth services"],workEnvironment:"Hospitals, telehealth companies, healthcare organizations, remote work",progression:[{role:"Telehealth Coordinator",experience:"0-2 years",salary:"R250k-R350k"},{role:"Telehealth Specialist",experience:"2-4 years",salary:"R350k-R500k"},{role:"Senior Telehealth Specialist",experience:"4-6 years",salary:"R500k-R700k"},{role:"Telehealth Program Manager",experience:"6+ years",salary:"R700k-R900k"}],demand:"high",studyYears:3,relatedCareers:["health-informatics","digital-health","health-communication"]},
+
+      // ===================================
+      // 2. TECHNOLOGY (10 careers)
+      // ===================================
+      {id:"software-developer",title:"Software Developer",category:"technology",icon:"💻",description:"Design, develop, and maintain software applications and systems.",tags:["Programming","Problem Solving","Innovation","High Demand"],salaryRange:"R300,000 - R1,200,000/year",requirements:["Bachelor of Computer Science (3-4 years)","Diploma in IT (3 years)","Self-taught with portfolio","Industry certifications (optional)"],universities:["University of Cape Town (UCT)","University of the Witwatersrand (Wits)","University of Pretoria","Stellenbosch University","UNISA"],subjects:["Mathematics (minimum 60%)","Information Technology (recommended)","Physical Sciences (recommended)","English (minimum 50%)"],careerPath:["Complete matric with strong maths","Study computer science or IT diploma","Learn programming languages","Build portfolio of projects","Apply for junior developer positions","Continue learning new technologies"],workEnvironment:"Tech companies, corporate IT departments, startups, remote work, freelance",progression:[{role:"Junior Developer",experience:"0-2 years",salary:"R300k-R450k"},{role:"Mid-level Developer",experience:"2-4 years",salary:"R450k-R700k"},{role:"Senior Developer",experience:"4-6 years",salary:"R700k-R1M"},{role:"Tech Lead",experience:"6+ years",salary:"R1M-R1.5M"}],demand:"very-high",studyYears:3,relatedCareers:["data-scientist","cybersecurity","web-developer"]},
+      {id:"blockchain-developer",title:"Blockchain Developer",category:"technology",icon:"⛓️",description:"Develop decentralized applications and smart contracts using blockchain technology.",tags:["Blockchain","Cryptocurrency","Innovation","High Earning"],salaryRange:"R500,000 - R1,500,000/year",requirements:["Strong programming skills (Solidity, JavaScript, Python)","Understanding of blockchain technology and cryptography","Knowledge of smart contracts and decentralized applications"],universities:["University of Cape Town (UCT)","University of the Witwatersrand (Wits)","Specialized blockchain courses and bootcamps"],subjects:["Mathematics (minimum 70%)","Information Technology (recommended)","Physical Sciences (recommended)","English (minimum 60%)"],careerPath:["Learn programming fundamentals","Study blockchain technology and cryptography","Build portfolio of blockchain projects","Apply for blockchain developer positions","Stay updated with emerging blockchain trends"],workEnvironment:"Cryptocurrency companies, fintech startups, blockchain consultancies, remote work",progression:[{role:"Junior Blockchain Developer",experience:"0-2 years",salary:"R400k-R600k"},{role:"Blockchain Developer",experience:"2-4 years",salary:"R600k-R900k"},{role:"Senior Blockchain Developer",experience:"4-6 years",salary:"R900k-R1.3M"},{role:"Blockchain Architect",experience:"6+ years",salary:"R1.3M-R1.8M"}],demand:"high",studyYears:3,relatedCareers:["cryptocurrency-analyst","smart-contract-auditor","web3-developer"]},
+      {id:"iot-specialist",title:"IoT Specialist",category:"technology",icon:"📡",description:"Design and implement connected devices and systems for the Internet of Things.",tags:["IoT","Hardware","Connectivity","Innovation"],salaryRange:"R400,000 - R1,000,000/year",requirements:["Knowledge of electronics and embedded systems","Programming skills (C++, Python, JavaScript)","Understanding of networking and connectivity protocols"],universities:["University of Pretoria","University of the Witwatersrand (Wits)","University of Cape Town (UCT)","Tshwane University of Technology (TUT)"],subjects:["Mathematics (minimum 70%)","Physical Sciences (minimum 70%)","Information Technology (recommended)","English (minimum 60%)"],careerPath:["Study electronics, computer engineering, or related field","Learn IoT platforms and protocols","Build portfolio of IoT projects","Apply for IoT specialist positions","Develop expertise in specific IoT applications"],workEnvironment:"Tech companies, manufacturing, agriculture tech, smart cities projects, research institutions",progression:[{role:"IoT Technician",experience:"0-2 years",salary:"R350k-R500k"},{role:"IoT Specialist",experience:"2-4 years",salary:"R500k-R700k"},{role:"Senior IoT Specialist",experience:"4-6 years",salary:"R700k-R900k"},{role:"IoT Solutions Architect",experience:"6+ years",salary:"R900k-R1.2M"}],demand:"medium",studyYears:3,relatedCareers:["embedded-systems","electronics-engineer","smart-home-technician"]},
+      {id:"quantum-computing",title:"Quantum Computing Researcher",category:"technology",icon:"⚛️",description:"Research and develop quantum computing algorithms and systems for advanced problem-solving.",tags:["Quantum","Research","Advanced","Innovation"],salaryRange:"R600,000 - R1,800,000/year",requirements:["Advanced degree in Physics, Computer Science, or Mathematics","Strong mathematical and theoretical background","Knowledge of quantum mechanics and algorithms"],universities:["University of KwaZulu-Natal","University of the Witwatersrand (Wits)","University of Pretoria","Stellenbosch University"],subjects:["Mathematics (minimum 85%)","Physical Sciences (minimum 85%)","Information Technology (recommended)","English (minimum 70%)"],careerPath:["Complete advanced degrees in relevant fields","Conduct research in quantum computing","Publish research papers","Apply for research positions in academia or industry","Develop specialized quantum algorithms"],workEnvironment:"Research institutions, tech companies, universities, government research labs",progression:[{role:"Research Assistant",experience:"0-2 years",salary:"R500k-R700k"},{role:"Quantum Researcher",experience:"2-4 years",salary:"R700k-R1M"},{role:"Senior Researcher",experience:"4-6 years",salary:"R1M-R1.4M"},{role:"Quantum Research Director",experience:"6+ years",salary:"R1.4M-R2M"}],demand:"low",studyYears:6,relatedCareers:["quantum-physicist","cryptography-researcher","algorithm-developer"]},
+      {id:"ar-vr-developer",title:"AR/VR Developer",category:"technology",icon:"👓",description:"Create immersive experiences using augmented and virtual reality technologies.",tags:["AR/VR","Immersive","Creative","Innovation"],salaryRange:"R350,000 - R900,000/year",requirements:["Programming skills (C#, C++, Unity, Unreal Engine)","3D modeling and design skills","Understanding of AR/VR hardware and platforms"],universities:["University of the Witwatersrand (Wits)","University of Cape Town (UCT)","AFDA","Vega School"],subjects:["Mathematics (minimum 60%)","Information Technology (recommended)","Visual Arts (recommended)","English (minimum 60%)"],careerPath:["Learn programming and 3D design","Study AR/VR development","Build portfolio of immersive projects","Apply for AR/VR developer positions","Specialize in specific applications (gaming, training, etc.)"],workEnvironment:"Gaming companies, training simulations, architectural visualization, marketing agencies, remote work",progression:[{role:"Junior AR/VR Developer",experience:"0-2 years",salary:"R300k-R450k"},{role:"AR/VR Developer",experience:"2-4 years",salary:"R450k-R650k"},{role:"Senior AR/VR Developer",experience:"4-6 years",salary:"R650k-R900k"},{role:"XR Creative Director",experience:"6+ years",salary:"R900k-R1.2M"}],demand:"medium",studyYears:3,relatedCareers:["game-developer","3d-modeler","ux-designer"]},
+      {id:"fintech-specialist",title:"FinTech Specialist",category:"technology",icon:"💳",description:"Develop and implement financial technology solutions for banking, payments, and investments.",tags:["Finance","Technology","Innovation","High Earning"],salaryRange:"R450,000 - R1,200,000/year",requirements:["Knowledge of finance and banking systems","Technical skills (programming, data analysis)","Understanding of financial regulations and compliance"],universities:["University of Cape Town (UCT)","University of the Witwatersrand (Wits)","University of Pretoria","Stellenbosch University"],subjects:["Mathematics (minimum 70%)","Accounting/Economics (recommended)","Information Technology (recommended)","English (minimum 60%)"],careerPath:["Study finance, technology, or related field","Gain understanding of financial systems","Develop technical skills","Apply for FinTech positions","Specialize in specific FinTech areas (payments, lending, etc.)"],workEnvironment:"Banks, fintech startups, payment companies, financial services, remote work",progression:[{role:"FinTech Analyst",experience:"0-2 years",salary:"R400k-R550k"},{role:"FinTech Specialist",experience:"2-4 years",salary:"R550k-R750k"},{role:"Senior FinTech Specialist",experience:"4-6 years",salary:"R750k-R1M"},{role:"FinTech Product Manager",experience:"6+ years",salary:"R1M-R1.5M"}],demand:"high",studyYears:4,relatedCareers:["financial-analyst","software-developer","compliance-officer"]},
+      {id:"cloud-architect",title:"Cloud Solutions Architect",category:"technology",icon:"☁️",description:"Design and manage cloud infrastructure and services for organizations.",tags:["Cloud","Infrastructure","Architecture","High Earning"],salaryRange:"R600,000 - R1,500,000/year",requirements:["Bachelor's degree in Computer Science or IT","Cloud certifications (AWS, Azure, Google Cloud)","Experience with cloud platforms and infrastructure"],universities:["University of Cape Town (UCT)","University of the Witwatersrand (Wits)","University of Pretoria","Stellenbosch University"],subjects:["Mathematics (minimum 70%)","Information Technology (recommended)","Physical Sciences (recommended)","English (minimum 60%)"],careerPath:["Gain IT infrastructure experience","Obtain cloud certifications","Develop architecture and design skills","Apply for cloud architect positions","Specialize in specific cloud platforms"],workEnvironment:"Tech companies, corporate IT departments, cloud consulting firms, remote work",progression:[{role:"Cloud Engineer",experience:"0-2 years",salary:"R450k-R600k"},{role:"Cloud Architect",experience:"2-4 years",salary:"R600k-R900k"},{role:"Senior Cloud Architect",experience:"4-6 years",salary:"R900k-R1.2M"},{role:"Cloud Solutions Director",experience:"6+ years",salary:"R1.2M-R1.7M"}],demand:"very-high",studyYears:4,relatedCareers:["devops-engineer","systems-architect","it-infrastructure"]},
+      {id:"ai-ethics",title:"AI Ethics Specialist",category:"technology",icon:"⚖️",description:"Ensure artificial intelligence systems are developed and used ethically and responsibly.",tags:["Ethics","AI","Governance","Responsibility"],salaryRange:"R400,000 - R900,000/year",requirements:["Background in ethics, law, philosophy, or technology","Understanding of AI systems and their societal impact","Knowledge of ethical frameworks and regulations"],universities:["University of Cape Town (UCT)","University of the Witwatersrand (Wits)","University of Pretoria","Stellenbosch University"],subjects:["English (minimum 70%)","Mathematics (minimum 60%)","Life Sciences (recommended)","History (recommended)"],careerPath:["Study ethics, law, philosophy, or related field","Gain understanding of AI technology","Develop expertise in AI ethics frameworks","Apply for AI ethics positions","Contribute to ethical AI guidelines and policies"],workEnvironment:"Tech companies, research institutions, government agencies, consulting firms, NGOs",progression:[{role:"AI Ethics Analyst",experience:"0-2 years",salary:"R350k-R500k"},{role:"AI Ethics Specialist",experience:"2-4 years",salary:"R500k-R700k"},{role:"Senior AI Ethics Specialist",experience:"4-6 years",salary:"R700k-R900k"},{role:"AI Ethics Director",experience:"6+ years",salary:"R900k-R1.2M"}],demand:"medium",studyYears:4,relatedCareers:["ai-researcher","policy-analyst","compliance-officer"]},
+      {id:"digital-forensics",title:"Digital Forensics Analyst",category:"technology",icon:"🔍",description:"Investigate cybercrimes and recover digital evidence from electronic devices.",tags:["Cybersecurity","Investigation","Analysis","Legal"],salaryRange:"R350,000 - R800,000/year",requirements:["Bachelor's degree in Computer Science, IT, or Cybersecurity","Knowledge of digital forensics tools and techniques","Understanding of legal procedures and evidence handling"],universities:["University of Johannesburg (UJ)","Tshwane University of Technology (TUT)","UNISA","CTI Education Group"],subjects:["Mathematics (minimum 60%)","Information Technology (recommended)","Physical Sciences (recommended)","English (minimum 60%)"],careerPath:["Study computer science or cybersecurity","Learn digital forensics tools and techniques","Gain experience in cybersecurity or law enforcement","Apply for digital forensics positions","Develop specialized forensic expertise"],workEnvironment:"Law enforcement agencies, cybersecurity firms, corporate security departments, consulting",progression:[{role:"Digital Forensics Technician",experience:"0-2 years",salary:"R300k-R450k"},{role:"Digital Forensics Analyst",experience:"2-4 years",salary:"R450k-R600k"},{role:"Senior Forensics Analyst",experience:"4-6 years",salary:"R600k-R800k"},{role:"Forensics Team Lead",experience:"6+ years",salary:"R800k-R1M"}],demand:"medium",studyYears:3,relatedCareers:["cybersecurity-analyst","incident-responder","legal-technology"]},
+      {id:"robotics-engineer",title:"Robotics Engineer",category:"technology",icon:"🤖",description:"Design, build, and program robots for various applications and industries.",tags:["Robotics","Engineering","Programming","Innovation"],salaryRange:"R450,000 - R1,100,000/year",requirements:["Bachelor of Engineering in Robotics, Mechanical, or Electrical Engineering","Programming skills (C++, Python, ROS)","Knowledge of mechanics, electronics, and control systems"],universities:["University of Cape Town (UCT)","University of the Witwatersrand (Wits)","University of Pretoria","Stellenbosch University"],subjects:["Mathematics (minimum 80%)","Physical Sciences (minimum 80%)","Information Technology (recommended)","English (minimum 60%)"],careerPath:["Study robotics or related engineering field","Learn robotics programming and design","Build portfolio of robotics projects","Apply for robotics engineering positions","Specialize in specific robotics applications"],workEnvironment:"Manufacturing companies, research institutions, automation companies, tech startups",progression:[{role:"Junior Robotics Engineer",experience:"0-2 years",salary:"R400k-R550k"},{role:"Robotics Engineer",experience:"2-4 years",salary:"R550k-R750k"},{role:"Senior Robotics Engineer",experience:"4-6 years",salary:"R750k-R950k"},{role:"Robotics Team Lead",experience:"6+ years",salary:"R950k-R1.3M"}],demand:"medium",studyYears:4,relatedCareers:["automation-engineer","mechatronics","artificial-intelligence"]},
+
+      // ===================================
+      // 3. BUSINESS (10 careers)
+      // ===================================
+      {id:"accountant",title:"Accountant",category:"business",icon:"📊",description:"Prepare and examine financial records, ensure accuracy, and assess financial operations.",tags:["Finance","Numbers","Analytical","Stability"],salaryRange:"R300,000 - R900,000/year",requirements:["Bachelor of Commerce in Accounting (3 years)","Honours in Accounting (1 year)","Complete SAICA/SAIPA articles (3 years)","Pass board exams"],universities:["University of Cape Town (UCT)","University of the Witwatersrand (Wits)","University of Pretoria","Stellenbosch University","UNISA"],subjects:["Mathematics (minimum 60%)","Accounting (minimum 60%)","English (minimum 60%)","Business Studies (recommended)"],careerPath:["Complete matric with strong maths and accounting","Study BCom Accounting","Complete Honours degree","Complete articles/training contract","Pass board exams","Register as CA(SA) or professional accountant"],workEnvironment:"Accounting firms, corporate finance departments, government agencies, private practice",progression:[{role:"Trainee Accountant",experience:"0-3 years",salary:"R300k-R500k"},{role:"Junior Accountant",experience:"3-5 years",salary:"R500k-R700k"},{role:"Senior Accountant",experience:"5-7 years",salary:"R700k-R900k"},{role:"Financial Manager",experience:"7+ years",salary:"R900k-R1.5M"}],demand:"high",studyYears:4,relatedCareers:["auditor","financial-analyst","tax-consultant"]},
+      {id:"esg-manager",title:"ESG Manager",category:"business",icon:"🌱",description:"Develop and implement environmental, social, and governance strategies for organizations.",tags:["Sustainability","Corporate Responsibility","Strategy","Impact"],salaryRange:"R500,000 - R1,200,000/year",requirements:["Bachelor's degree in Business, Environmental Science, or related field","Knowledge of ESG frameworks and reporting","Understanding of sustainability and corporate responsibility"],universities:["University of Cape Town (UCT)","University of the Witwatersrand (Wits)","University of Pretoria","Stellenbosch University"],subjects:["English (minimum 60%)","Mathematics (minimum 50%)","Business Studies (recommended)","Life Sciences (recommended)"],careerPath:["Study business, environmental science, or related field","Gain understanding of ESG frameworks","Develop sustainability and strategy skills","Apply for ESG positions","Advance to ESG leadership roles"],workEnvironment:"Corporations, consulting firms, investment companies, NGOs, government agencies",progression:[{role:"ESG Analyst",experience:"0-2 years",salary:"R400k-R600k"},{role:"ESG Manager",experience:"2-4 years",salary:"R600k-R850k"},{role:"Senior ESG Manager",experience:"4-6 years",salary:"R850k-R1.1M"},{role:"Head of Sustainability",experience:"6+ years",salary:"R1.1M-R1.5M"}],demand:"high",studyYears:4,relatedCareers:["sustainability-consultant","corporate-social-responsibility","environmental-manager"]},
+      {id:"business-analyst",title:"Business Analyst",category:"business",icon:"📈",description:"Analyze business processes and requirements to improve efficiency and implement solutions.",tags:["Analysis","Problem Solving","Communication","Strategy"],salaryRange:"R400,000 - R900,000/year",requirements:["Bachelor's degree in Business, IT, or related field","Analytical and problem-solving skills","Communication and stakeholder management skills"],universities:["University of Cape Town (UCT)","University of the Witwatersrand (Wits)","University of Pretoria","Stellenbosch University","UNISA"],subjects:["Mathematics (minimum 60%)","English (minimum 60%)","Business Studies (recommended)","Information Technology (recommended)"],careerPath:["Study business, IT, or related field","Develop analytical and communication skills","Gain industry experience","Apply for business analyst positions","Specialize in specific industries or methodologies"],workEnvironment:"Corporations, consulting firms, IT companies, financial institutions, government",progression:[{role:"Junior Business Analyst",experience:"0-2 years",salary:"R350k-R500k"},{role:"Business Analyst",experience:"2-4 years",salary:"R500k-R700k"},{role:"Senior Business Analyst",experience:"4-6 years",salary:"R700k-R900k"},{role:"Lead Business Analyst",experience:"6+ years",salary:"R900k-R1.2M"}],demand:"high",studyYears:3,relatedCareers:["project-manager","process-improvement","systems-analyst"]},
+      {id:"supply-chain",title:"Supply Chain Manager",category:"business",icon:"🚚",description:"Oversee the flow of goods and services from production to consumption.",tags:["Logistics","Operations","Analytical","Management"],salaryRange:"R450,000 - R1,100,000/year",requirements:["Bachelor of Commerce in Logistics/Supply Chain (3 years)","Industry experience","Analytical and problem-solving skills","Management ability"],universities:["University of Johannesburg (UJ)","Stellenbosch University","University of Pretoria","Tshwane University of Technology (TUT)"],subjects:["Mathematics (minimum 60%)","English (minimum 60%)","Business Studies (recommended)","Geography (recommended)"],careerPath:["Complete matric with strong maths","Study BCom Logistics/Supply Chain","Gain industry experience","Develop analytical and management skills","Advance to management positions","Consider specialized certifications"],workEnvironment:"Manufacturing companies, retail chains, logistics firms, import/export companies",progression:[{role:"Logistics Coordinator",experience:"0-2 years",salary:"R300k-R450k"},{role:"Supply Chain Analyst",experience:"2-4 years",salary:"R450k-R650k"},{role:"Supply Chain Manager",experience:"4-6 years",salary:"R650k-R900k"},{role:"Director of Operations",experience:"6+ years",salary:"R900k-R1.4M"}],demand:"high",studyYears:3,relatedCareers:["operations-manager","procurement-manager","logistics-analyst"]},
+      {id:"risk-manager",title:"Risk Manager",category:"business",icon:"⚠️",description:"Identify, assess, and mitigate risks that could impact an organization's operations and objectives.",tags:["Risk","Analysis","Strategy","Compliance"],salaryRange:"R500,000 - R1,300,000/year",requirements:["Bachelor's degree in Business, Finance, or related field","Knowledge of risk management frameworks","Analytical and decision-making skills"],universities:["University of Cape Town (UCT)","University of the Witwatersrand (Wits)","University of Pretoria","Stellenbosch University"],subjects:["Mathematics (minimum 70%)","English (minimum 60%)","Business Studies (recommended)","Accounting (recommended)"],careerPath:["Study business, finance, or related field","Gain understanding of risk management","Develop analytical and strategic skills","Apply for risk management positions","Advance to senior risk leadership roles"],workEnvironment:"Financial institutions, corporations, consulting firms, insurance companies, government",progression:[{role:"Risk Analyst",experience:"0-2 years",salary:"R400k-R600k"},{role:"Risk Manager",experience:"2-4 years",salary:"R600k-R850k"},{role:"Senior Risk Manager",experience:"4-6 years",salary:"R850k-R1.1M"},{role:"Chief Risk Officer",experience:"6+ years",salary:"R1.1M-R1.6M"}],demand:"medium",studyYears:4,relatedCareers:["compliance-officer","internal-auditor","financial-analyst"]},
+      {id:"digital-marketing",title:"Digital Marketing Manager",category:"business",icon:"📱",description:"Develop and implement online marketing strategies to promote products and services.",tags:["Marketing","Digital","Strategy","Creative"],salaryRange:"R350,000 - R900,000/year",requirements:["Bachelor's degree in Marketing, Communications, or Business","Knowledge of digital marketing channels and tools","Analytical and creative skills"],universities:["University of Cape Town (UCT)","University of the Witwatersrand (Wits)","University of Pretoria","Vega School","Red & Yellow"],subjects:["English (minimum 60%)","Mathematics (minimum 50%)","Business Studies (recommended)","Visual Art (recommended)"],careerPath:["Study marketing, communications, or business","Learn digital marketing tools and platforms","Gain marketing experience","Apply for digital marketing positions","Advance to management roles"],workEnvironment:"Marketing agencies, corporate marketing departments, e-commerce companies, remote work",progression:[{role:"Digital Marketing Assistant",experience:"0-2 years",salary:"R250k-R400k"},{role:"Digital Marketing Specialist",experience:"2-4 years",salary:"R400k-R600k"},{role:"Digital Marketing Manager",experience:"4-6 years",salary:"R600k-R850k"},{role:"Head of Digital Marketing",experience:"6+ years",salary:"R850k-R1.2M"}],demand:"high",studyYears:3,relatedCareers:["social-media-manager","content-marketer","seo-specialist"]},
+      {id:"project-manager",title:"Project Manager",category:"business",icon:"📅",description:"Plan, execute, and oversee projects to ensure they are completed on time and within budget.",tags:["Management","Organization","Leadership","Problem Solving"],salaryRange:"R450,000 - R1,100,000/year",requirements:["Bachelor's degree in Business, Engineering, or related field","Project management certification (PMP, PRINCE2)","Leadership and organizational skills"],universities:["University of Cape Town (UCT)","University of the Witwatersrand (Wits)","University of Pretoria","Stellenbosch University","UNISA"],subjects:["Mathematics (minimum 60%)","English (minimum 60%)","Business Studies (recommended)","Any other subjects"],careerPath:["Study business, engineering, or related field","Gain project experience","Obtain project management certification","Apply for project manager positions","Advance to program or portfolio management"],workEnvironment:"Corporations, consulting firms, construction companies, IT companies, government",progression:[{role:"Project Coordinator",experience:"0-2 years",salary:"R350k-R500k"},{role:"Project Manager",experience:"2-4 years",salary:"R500k-R750k"},{role:"Senior Project Manager",experience:"4-6 years",salary:"R750k-R1M"},{role:"Program Manager",experience:"6+ years",salary:"R1M-R1.4M"}],demand:"high",studyYears:3,relatedCareers:["business-analyst","operations-manager","product-manager"]},
+      {id:"hr-business-partner",title:"HR Business Partner",category:"business",icon:"🤝",description:"Align human resources strategies with business objectives and support organizational development.",tags:["HR","Strategy","Business","People Management"],salaryRange:"R400,000 - R950,000/year",requirements:["Bachelor's degree in HR, Psychology, or Business","Knowledge of HR practices and labor laws","Business acumen and strategic thinking"],universities:["University of Pretoria","University of the Witwatersrand (Wits)","University of Cape Town (UCT)","Stellenbosch University"],subjects:["English (minimum 60%)","Mathematics (minimum 50%)","Business Studies (recommended)","Life Sciences (recommended)"],careerPath:["Study HR, psychology, or business","Gain HR experience","Develop business and strategic skills","Apply for HR business partner positions","Advance to HR leadership roles"],workEnvironment:"Corporations, consulting firms, large organizations, various industries",progression:[{role:"HR Generalist",experience:"0-2 years",salary:"R300k-R450k"},{role:"HR Business Partner",experience:"2-4 years",salary:"R450k-R700k"},{role:"Senior HR Business Partner",experience:"4-6 years",salary:"R700k-R900k"},{role:"HR Director",experience:"6+ years",salary:"R900k-R1.3M"}],demand:"medium",studyYears:3,relatedCareers:["talent-acquisition","organizational-development","compensation-analyst"]},
+      {id:"business-development",title:"Business Development Manager",category:"business",icon:"🚀",description:"Identify growth opportunities and develop strategies to expand business operations and revenue.",tags:["Growth","Strategy","Sales","Networking"],salaryRange:"R450,000 - R1,200,000/year",requirements:["Bachelor's degree in Business, Marketing, or related field","Sales and negotiation skills","Strategic thinking and market analysis"],universities:["University of Cape Town (UCT)","University of the Witwatersrand (Wits)","University of Pretoria","Stellenbosch University"],subjects:["English (minimum 60%)","Mathematics (minimum 60%)","Business Studies (recommended)","Economics (recommended)"],careerPath:["Study business, marketing, or related field","Gain sales and industry experience","Develop strategic and analytical skills","Apply for business development positions","Advance to growth leadership roles"],workEnvironment:"Corporations, startups, consulting firms, various industries",progression:[{role:"Business Development Representative",experience:"0-2 years",salary:"R300k-R500k"},{role:"Business Development Manager",experience:"2-4 years",salary:"R500k-R800k"},{role:"Senior Business Development Manager",experience:"4-6 years",salary:"R800k-R1.1M"},{role:"Director of Business Development",experience:"6+ years",salary:"R1.1M-R1.6M"}],demand:"high",studyYears:3,relatedCareers:["sales-manager","strategic-planning","partnership-manager"]},
+      {id:"corporate-strategy",title:"Corporate Strategy Consultant",category:"business",icon:"🎯",description:"Develop and implement strategic plans to guide organizational growth and competitive advantage.",tags:["Strategy","Analysis","Consulting","High Earning"],salaryRange:"R600,000 - R1,800,000/year",requirements:["Bachelor's degree in Business, Economics, or related field","MBA (often required)","Strategic thinking and analytical skills"],universities:["University of Cape Town (UCT)","University of the Witwatersrand (Wits)","University of Pretoria","Stellenbosch University"],subjects:["Mathematics (minimum 70%)","English (minimum 70%)","Business Studies (recommended)","Economics (recommended)"],careerPath:["Study business, economics, or related field","Gain industry or consulting experience","Complete MBA","Apply for strategy consulting positions","Advance to partner or executive roles"],workEnvironment:"Consulting firms, corporate strategy departments, investment companies",progression:[{role:"Strategy Analyst",experience:"0-2 years",salary:"R500k-R700k"},{role:"Strategy Consultant",experience:"2-4 years",salary:"R700k-R1M"},{role:"Senior Strategy Consultant",experience:"4-6 years",salary:"R1M-R1.4M"},{role:"Strategy Partner",experience:"6+ years",salary:"R1.4M-R2M+"}],demand:"medium",studyYears:5,relatedCareers:["management-consultant","business-analyst","corporate-development"]},
+
+      // ===================================
+      // 4. EDUCATION (8 careers)
+      // ===================================
+      {id:"teacher",title:"Teacher",category:"education",icon:"👨‍🏫",description:"Educate students in specific subjects and support their academic and personal development.",tags:["Education","Mentoring","Communication","Impact"],salaryRange:"R200,000 - R600,000/year",requirements:["Bachelor of Education (4 years)","Postgraduate Certificate in Education (1 year)","Teaching practice","SACE registration"],universities:["University of Johannesburg (UJ)","University of Pretoria","Stellenbosch University","University of KwaZulu-Natal","UNISA"],subjects:["English (minimum 60%)","Mathematics (minimum 50%)","Subject to be taught (minimum 60%)","Any other subjects"],careerPath:["Complete matric with required subjects","Study BEd or degree + PGCE","Complete teaching practice","Register with SACE","Apply for teaching positions","Continue professional development"],workEnvironment:"Public schools, private schools, international schools, tutoring centers, online education",progression:[{role:"Student Teacher",experience:"0-1 years",salary:"R150k-R200k"},{role:"Teacher",experience:"1-3 years",salary:"R200k-R350k"},{role:"Senior Teacher",experience:"3-5 years",salary:"R350k-R500k"},{role:"Head of Department",experience:"5+ years",salary:"R500k-R700k"}],demand:"high",studyYears:4,relatedCareers:["lecturer","educational-psychologist","curriculum-developer"]},
+      {id:"educational-technologist",title:"Educational Technologist",category:"education",icon:"💻",description:"Integrate technology into educational settings to enhance teaching and learning experiences.",tags:["Technology","Education","Innovation","Digital Learning"],salaryRange:"R300,000 - R700,000/year",requirements:["Bachelor's degree in Education, IT, or related field","Knowledge of educational technology tools","Understanding of learning theories and pedagogy"],universities:["University of Cape Town (UCT)","University of the Witwatersrand (Wits)","University of Pretoria","Stellenbosch University"],subjects:["English (minimum 60%)","Mathematics (minimum 50%)","Information Technology (recommended)","Any other subjects"],careerPath:["Study education, IT, or related field","Learn educational technology tools","Gain teaching or technology experience","Apply for educational technology positions","Develop specialized expertise in EdTech"],workEnvironment:"Schools, universities, educational technology companies, corporate training, remote work",progression:[{role:"EdTech Support",experience:"0-2 years",salary:"R250k-R400k"},{role:"Educational Technologist",experience:"2-4 years",salary:"R400k-R550k"},{role:"Senior EdTech Specialist",experience:"4-6 years",salary:"R550k-R700k"},{role:"EdTech Director",experience:"6+ years",salary:"R700k-R900k"}],demand:"high",studyYears:4,relatedCareers:["instructional-designer","e-learning-developer","education-consultant"]},
+      {id:"vocational-trainer",title:"Vocational Trainer",category:"education",icon:"🔧",description:"Provide practical skills training for specific trades and occupations.",tags:["Practical","Skills","Training","Hands-on"],salaryRange:"R250,000 - R550,000/year",requirements:["Trade qualification or diploma in specific field","Teaching or training qualification","Industry experience and expertise"],universities:["TVET colleges","Industry training centers","Various technical institutions"],subjects:["English (minimum 50%)","Mathematics (minimum 50%)","Technical subjects related to trade","Any other subjects"],careerPath:["Complete trade qualification or diploma","Gain industry experience","Obtain teaching/training qualification","Apply for vocational training positions","Continue professional development"],workEnvironment:"TVET colleges, industry training centers, apprenticeship programs, private training providers",progression:[{role:"Assistant Trainer",experience:"0-2 years",salary:"R200k-R300k"},{role:"Vocational Trainer",experience:"2-4 years",salary:"R300k-R450k"},{role:"Senior Trainer",experience:"4-6 years",salary:"R450k-R550k"},{role:"Training Manager",experience:"6+ years",salary:"R550k-R700k"}],demand:"high",studyYears:2,relatedCareers:["apprenticeship-coordinator","skills-development","career-guidance"]},
+      {id:"adult-education",title:"Adult Education Specialist",category:"education",icon:"📖",description:"Provide education and training programs for adult learners in various contexts.",tags:["Adult Learning","Literacy","Skills Development","Empowerment"],salaryRange:"R250,000 - R600,000/year",requirements:["Bachelor's degree in Education, Adult Education, or related field","Understanding of adult learning principles","Communication and facilitation skills"],universities:["University of South Africa (UNISA)","University of the Witwatersrand (Wits)","University of Cape Town (UCT)","University of Pretoria"],subjects:["English (minimum 60%)","Any other subjects","Adult education focuses on various skill levels"],careerPath:["Study education, adult education, or related field","Gain experience working with adult learners","Develop facilitation and curriculum skills","Apply for adult education positions","Specialize in specific adult education areas"],workEnvironment:"Community centers, corporate training, literacy programs, skills development organizations, NGOs",progression:[{role:"Adult Education Assistant",experience:"0-2 years",salary:"R200k-R300k"},{role:"Adult Education Specialist",experience:"2-4 years",salary:"R300k-R450k"},{role:"Senior Adult Educator",experience:"4-6 years",salary:"R450k-R600k"},{role:"Adult Education Program Manager",experience:"6+ years",salary:"R600k-R800k"}],demand:"medium",studyYears:3,relatedCareers:["literacy-specialist","community-development","corporate-trainer"]},
+      {id:"early-childhood",title:"Early Childhood Educator",category:"education",icon:"👶",description:"Provide education and care for young children (0-8 years) in preschool and foundation phase.",tags:["Early Development","Patience","Creative","Nurturing"],salaryRange:"R150,000 - R400,000/year",requirements:["Diploma in Early Childhood Development (1-2 years)","Bachelor of Education in Foundation Phase (4 years)","Practical experience","First aid certification"],universities:["UNISA","University of Johannesburg (UJ)","University of Pretoria","Various TVET colleges"],subjects:["English (minimum 50%)","Mathematics (minimum 50%)","Life Sciences (recommended)","Any other subjects"],careerPath:["Complete matric with required subjects","Study ECD diploma or foundation phase education","Gain practical experience","Apply for teaching positions","Continue professional development","Consider opening own preschool"],workEnvironment:"Preschools, daycare centers, primary schools, home-based care, community centers",progression:[{role:"Assistant Teacher",experience:"0-1 years",salary:"R150k-R200k"},{role:"Preschool Teacher",experience:"1-3 years",salary:"R200k-R300k"},{role:"Senior Teacher",experience:"3-5 years",salary:"R300k-R400k"},{role:"Preschool Director",experience:"5+ years",salary:"R400k-R600k"}],demand:"high",studyYears:2,relatedCareers:["primary-school-teacher","child-care-worker","special-needs-teacher"]},
+      {id:"inclusive-education",title:"Inclusive Education Specialist",category:"education",icon:"♿",description:"Support the education of students with diverse learning needs in inclusive settings.",tags:["Inclusion","Special Needs","Support","Differentiation"],salaryRange:"R300,000 - R650,000/year",requirements:["Bachelor's degree in Education, Special Needs Education, or Psychology","Knowledge of inclusive education practices","Understanding of diverse learning needs"],universities:["University of Johannesburg (UJ)","University of Pretoria","Stellenbosch University","University of Cape Town (UCT)"],subjects:["English (minimum 60%)","Life Sciences (recommended)","Mathematics (minimum 50%)","Any other subjects"],careerPath:["Study education, special needs education, or psychology","Gain experience with diverse learners","Develop inclusive education strategies","Apply for inclusive education positions","Advance to specialist or leadership roles"],workEnvironment:"Schools, special education centers, government education departments, consulting",progression:[{role:"Classroom Teacher",experience:"0-2 years",salary:"R250k-R350k"},{role:"Inclusion Support Teacher",experience:"2-4 years",salary:"R350k-R500k"},{role:"Inclusive Education Specialist",experience:"4-6 years",salary:"R500k-R650k"},{role:"Inclusion Program Manager",experience:"6+ years",salary:"R650k-R850k"}],demand:"medium",studyYears:4,relatedCareers:["special-needs-teacher","educational-psychologist","learning-support"]},
+      {id:"career-guidance",title:"Career Guidance Counselor",category:"education",icon:"🎯",description:"Help students and individuals make informed decisions about education and career paths.",tags:["Guidance","Counseling","Career Development","Advising"],salaryRange:"R280,000 - R600,000/year",requirements:["Bachelor's degree in Education, Psychology, or Counseling","Knowledge of career development theories","Communication and assessment skills"],universities:["University of Cape Town (UCT)","University of the Witwatersrand (Wits)","University of Pretoria","Stellenbosch University"],subjects:["English (minimum 60%)","Life Sciences (recommended)","Mathematics (minimum 50%)","Any other subjects"],careerPath:["Study education, psychology, or counseling","Gain experience in guidance or counseling","Develop career assessment skills","Apply for career guidance positions","Advance to leadership or specialized roles"],workEnvironment:"Schools, universities, career centers, private practice, government agencies",progression:[{role:"Guidance Assistant",experience:"0-2 years",salary:"R220k-R350k"},{role:"Career Guidance Counselor",experience:"2-4 years",salary:"R350k-R500k"},{role:"Senior Career Counselor",experience:"4-6 years",salary:"R500k-R600k"},{role:"Career Services Director",experience:"6+ years",salary:"R600k-R800k"}],demand:"medium",studyYears:4,relatedCareers:["school-counselor","educational-psychologist","talent-development"]},
+      {id:"education-policy",title:"Education Policy Analyst",category:"education",icon:"📜",description:"Research and analyze education policies to inform decision-making and improve educational systems.",tags:["Policy","Research","Analysis","Education Reform"],salaryRange:"R400,000 - R850,000/year",requirements:["Bachelor's degree in Education, Public Policy, or related field","Master's degree (often required)","Research and analytical skills","Understanding of education systems"],universities:["University of the Witwatersrand (Wits)","University of Cape Town (UCT)","University of Pretoria","Stellenbosch University"],subjects:["English (minimum 70%)","Mathematics (minimum 60%)","History (recommended)","Any other subjects"],careerPath:["Study education, public policy, or related field","Complete postgraduate studies","Gain research experience","Apply for policy analysis positions","Advance to senior policy or research roles"],workEnvironment:"Government departments, research institutions, NGOs, international organizations, think tanks",progression:[{role:"Research Assistant",experience:"0-2 years",salary:"R300k-R450k"},{role:"Policy Analyst",experience:"2-4 years",salary:"R450k-R650k"},{role:"Senior Policy Analyst",experience:"4-6 years",salary:"R650k-R850k"},{role:"Policy Director",experience:"6+ years",salary:"R850k-R1.1M"}],demand:"medium",studyYears:5,relatedCareers:["education-researcher","public-policy","program-evaluation"]},
+
+      // ===================================
+      // 5. ENGINEERING (8 careers)
+      // ===================================
+      {id:"civil-engineer",title:"Civil Engineer",category:"engineering",icon:"🏗️",description:"Design, construct, and maintain infrastructure projects like roads, bridges, and buildings.",tags:["Infrastructure","Design","Construction","Technical"],salaryRange:"R400,000 - R1,200,000/year",requirements:["Bachelor of Engineering in Civil Engineering (4 years)","EIT certification","Professional Engineer registration (PrEng)","Industry experience"],universities:["University of Cape Town (UCT)","University of the Witwatersrand (Wits)","University of Pretoria","Stellenbosch University"],subjects:["Mathematics (minimum 80%)","Physical Sciences (minimum 80%)","English (minimum 60%)","Any other technical subjects"],careerPath:["Complete matric with excellent maths and science","Study BEng Civil Engineering","Complete 4-year degree","Gain practical experience","Register as Candidate Engineer","Apply for Professional Engineer status"],workEnvironment:"Construction companies, consulting engineering firms, government departments, municipalities",progression:[{role:"Graduate Engineer",experience:"0-2 years",salary:"R400k-R550k"},{role:"Engineer",experience:"2-4 years",salary:"R550k-R750k"},{role:"Senior Engineer",experience:"4-6 years",salary:"R750k-R1M"},{role:"Principal Engineer",experience:"6+ years",salary:"R1M-R1.5M"}],demand:"high",studyYears:4,relatedCareers:["structural-engineer","construction-manager","urban-planner"]},
+      {id:"renewable-energy",title:"Renewable Energy Engineer",category:"engineering",icon:"🌞",description:"Design and implement renewable energy systems like solar, wind, and hydro power.",tags:["Renewable Energy","Sustainability","Innovation","Technical"],salaryRange:"R450,000 - R1,100,000/year",requirements:["Bachelor of Engineering in Electrical, Mechanical, or Energy Engineering","Knowledge of renewable energy technologies","Understanding of energy systems and sustainability"],universities:["University of Cape Town (UCT)","University of the Witwatersrand (Wits)","University of Pretoria","Stellenbosch University"],subjects:["Mathematics (minimum 80%)","Physical Sciences (minimum 80%)","English (minimum 60%)","Any other technical subjects"],careerPath:["Study engineering with focus on energy systems","Learn renewable energy technologies","Gain experience in energy projects","Apply for renewable energy positions","Develop specialized expertise in specific renewable technologies"],workEnvironment:"Energy companies, consulting firms, government energy departments, research institutions",progression:[{role:"Energy Engineer",experience:"0-2 years",salary:"R400k-R550k"},{role:"Renewable Energy Engineer",experience:"2-4 years",salary:"R550k-R750k"},{role:"Senior Renewable Energy Engineer",experience:"4-6 years",salary:"R750k-R950k"},{role:"Renewable Energy Director",experience:"6+ years",salary:"R950k-R1.3M"}],demand:"high",studyYears:4,relatedCareers:["solar-technician","energy-analyst","sustainability-engineer"]},
+      {id:"water-engineer",title:"Water Engineer",category:"engineering",icon:"💧",description:"Design and manage water supply, treatment, and distribution systems.",tags:["Water","Infrastructure","Sustainability","Technical"],salaryRange:"R400,000 - R1,000,000/year",requirements:["Bachelor of Engineering in Civil or Environmental Engineering","Knowledge of water systems and treatment","Understanding of water resource management"],universities:["University of KwaZulu-Natal","University of Pretoria","University of Cape Town (UCT)","Stellenbosch University"],subjects:["Mathematics (minimum 80%)","Physical Sciences (minimum 80%)","English (minimum 60%)","Geography (recommended)"],careerPath:["Study civil or environmental engineering","Specialize in water engineering","Gain experience in water projects","Apply for water engineering positions","Develop expertise in specific water systems"],workEnvironment:"Water utilities, consulting engineering firms, government water departments, municipalities",progression:[{role:"Graduate Water Engineer",experience:"0-2 years",salary:"R350k-R500k"},{role:"Water Engineer",experience:"2-4 years",salary:"R500k-R700k"},{role:"Senior Water Engineer",experience:"4-6 years",salary:"R700k-R900k"},{role:"Water Resources Manager",experience:"6+ years",salary:"R900k-R1.2M"}],demand:"high",studyYears:4,relatedCareers:["environmental-engineer","hydrologist","sanitation-engineer"]},
+      {id:"biomedical-engineer",title:"Biomedical Engineer",category:"engineering",icon:"⚕️",description:"Apply engineering principles to healthcare and medical technology development.",tags:["Medical","Technology","Innovation","Healthcare"],salaryRange:"R450,000 - R1,100,000/year",requirements:["Bachelor of Engineering in Biomedical Engineering","Knowledge of medical devices and biology","Understanding of healthcare systems"],universities:["University of Cape Town (UCT)","University of the Witwatersrand (Wits)","University of Pretoria","Stellenbosch University"],subjects:["Mathematics (minimum 80%)","Physical Sciences (minimum 80%)","Life Sciences (recommended)","English (minimum 60%)"],careerPath:["Study biomedical engineering","Gain experience with medical technology","Apply for biomedical engineering positions","Develop specialized medical device expertise","Advance to leadership or research roles"],workEnvironment:"Medical device companies, hospitals, research institutions, regulatory agencies",progression:[{role:"Biomedical Engineer",experience:"0-2 years",salary:"R400k-R550k"},{role:"Senior Biomedical Engineer",experience:"2-4 years",salary:"R550k-R750k"},{role:"Lead Biomedical Engineer",experience:"4-6 years",salary:"R750k-R950k"},{role:"Medical Technology Director",experience:"6+ years",salary:"R950k-R1.3M"}],demand:"medium",studyYears:4,relatedCareers:["clinical-engineer","medical-device-designer","tissue-engineer"]},
+      {id:"agricultural-engineer",title:"Agricultural Engineer",category:"engineering",icon:"🚜",description:"Design and improve farming equipment, structures, and processes for agricultural production.",tags:["Agriculture","Technology","Sustainability","Innovation"],salaryRange:"R350,000 - R850,000/year",requirements:["Bachelor of Engineering in Agricultural Engineering","Knowledge of farming systems and equipment","Understanding of agricultural processes"],universities:["University of KwaZulu-Natal","University of Pretoria","Stellenbosch University"],subjects:["Mathematics (minimum 80%)","Physical Sciences (minimum 80%)","Life Sciences (recommended)","English (minimum 60%)"],careerPath:["Study agricultural engineering","Gain experience in agricultural systems","Apply for agricultural engineering positions","Develop specialized farming technology expertise","Advance to management or consulting roles"],workEnvironment:"Agricultural companies, farming operations, equipment manufacturers, government agriculture departments",progression:[{role:"Agricultural Engineer",experience:"0-2 years",salary:"R300k-R450k"},{role:"Senior Agricultural Engineer",experience:"2-4 years",salary:"R450k-R650k"},{role:"Lead Agricultural Engineer",experience:"4-6 years",salary:"R650k-R850k"},{role:"Agricultural Technology Manager",experience:"6+ years",salary:"R850k-R1.1M"}],demand:"medium",studyYears:4,relatedCareers:["agronomist","farm-manager","irrigation-specialist"]},
+      {id:"telecom-engineer",title:"Telecommunications Engineer",category:"engineering",icon:"📶",description:"Design and maintain communication systems including networks, fiber optics, and wireless technologies.",tags:["Telecommunications","Networking","Technology","Connectivity"],salaryRange:"R400,000 - R1,000,000/year",requirements:["Bachelor of Engineering in Electrical or Telecommunications Engineering","Knowledge of communication systems and networks","Understanding of telecommunications technologies"],universities:["University of the Witwatersrand (Wits)","University of Pretoria","University of Cape Town (UCT)","Stellenbosch University"],subjects:["Mathematics (minimum 80%)","Physical Sciences (minimum 80%)","Information Technology (recommended)","English (minimum 60%)"],careerPath:["Study electrical or telecommunications engineering","Gain experience in telecom systems","Apply for telecommunications engineering positions","Develop specialized network expertise","Advance to network architecture or management roles"],workEnvironment:"Telecommunications companies, network providers, equipment manufacturers, consulting firms",progression:[{role:"Telecom Engineer",experience:"0-2 years",salary:"R350k-R500k"},{role:"Senior Telecom Engineer",experience:"2-4 years",salary:"R500k-R700k"},{role:"Network Engineer",experience:"4-6 years",salary:"R700k-R900k"},{role:"Telecom Director",experience:"6+ years",salary:"R900k-R1.2M"}],demand:"high",studyYears:4,relatedCareers:["network-engineer","fiber-technician","wireless-engineer"]},
+      {id:"aviation-engineer",title:"Aviation Engineer",category:"engineering",icon:"✈️",description:"Design, maintain, and repair aircraft and aviation systems.",tags:["Aviation","Aerospace","Technical","Safety"],salaryRange:"R450,000 - R1,100,000/year",requirements:["Bachelor of Engineering in Aeronautical or Mechanical Engineering","Knowledge of aircraft systems and maintenance","Understanding of aviation regulations and safety"],universities:["University of the Witwatersrand (Wits)","University of Pretoria"],subjects:["Mathematics (minimum 85%)","Physical Sciences (minimum 85%)","English (minimum 60%)","Any other technical subjects"],careerPath:["Study aeronautical or mechanical engineering","Gain aviation industry experience","Apply for aviation engineering positions","Obtain aviation certifications","Advance to senior engineering or management roles"],workEnvironment:"Airlines, aircraft manufacturers, maintenance organizations, aviation authorities",progression:[{role:"Aircraft Engineer",experience:"0-2 years",salary:"R400k-R550k"},{role:"Senior Aircraft Engineer",experience:"2-4 years",salary:"R550k-R750k"},{role:"Lead Engineer",experience:"4-6 years",salary:"R750k-R950k"},{role:"Chief Engineer",experience:"6+ years",salary:"R950k-R1.3M"}],demand:"medium",studyYears:4,relatedCareers:["aviation-technician","aerospace-engineer","aircraft-maintenance"]},
+      {id:"railway-engineer",title:"Railway Engineer",category:"engineering",icon:"🚆",description:"Design, construct, and maintain railway systems and infrastructure.",tags:["Railways","Transportation","Infrastructure","Technical"],salaryRange:"R400,000 - R950,000/year",requirements:["Bachelor of Engineering in Civil or Mechanical Engineering","Knowledge of railway systems and operations","Understanding of rail transport and safety"],universities:["University of Pretoria","University of the Witwatersrand (Wits)","University of Cape Town (UCT)"],subjects:["Mathematics (minimum 80%)","Physical Sciences (minimum 80%)","English (minimum 60%)","Any other technical subjects"],careerPath:["Study civil or mechanical engineering","Gain railway industry experience","Apply for railway engineering positions","Develop specialized railway expertise","Advance to railway project or management roles"],workEnvironment:"Railway companies, transportation departments, consulting engineering firms, government transport agencies",progression:[{role:"Railway Engineer",experience:"0-2 years",salary:"R350k-R500k"},{role:"Senior Railway Engineer",experience:"2-4 years",salary:"R500k-R700k"},{role:"Lead Railway Engineer",experience:"4-6 years",salary:"R700k-R900k"},{role:"Railway Infrastructure Manager",experience:"6+ years",salary:"R900k-R1.2M"}],demand:"medium",studyYears:4,relatedCareers:["transportation-engineer","logistics-engineer","infrastructure-manager"]},
+
+      // ===================================
+      // 6. SCIENCE (8 careers)
+      // ===================================
+      {id:"biotechnologist",title:"Biotechnologist",category:"science",icon:"🧬",description:"Use biological processes to develop products and technologies for healthcare, agriculture, and industry.",tags:["Research","Biology","Innovation","Laboratory"],salaryRange:"R300,000 - R800,000/year",requirements:["BSc/BTech in Biotechnology, Microbiology, or Biochemistry (3-4 years)","Honours/Master's degree strongly recommended for research roles"],universities:["University of the Witwatersrand (Wits)","Stellenbosch University","University of Cape Town (UCT)","University of KwaZulu-Natal"],subjects:["Life Sciences (minimum 70%)","Physical Sciences (minimum 60%)","Mathematics (minimum 60%)"],careerPath:["Complete matric with high science marks","Study Biotechnology or a related field","Pursue postgraduate degrees for specialization in fields like genomics or fermentation","Work in labs for pharmaceutical or agricultural companies"],workEnvironment:"Research institutes, pharmaceutical labs, agricultural biotechnology firms, government regulatory bodies",progression:[{role:"Research Assistant",experience:"0-2 years",salary:"R300k-R400k"},{role:"Biotechnologist",experience:"2-4 years",salary:"R400k-R550k"},{role:"Senior Scientist",experience:"4-6 years",salary:"R550k-R700k"},{role:"Research Director",experience:"6+ years",salary:"R700k-R1M"}],demand:"medium",studyYears:5,relatedCareers:["microbiologist","geneticist","pharmacologist"]},
+      {id:"data-scientist",title:"Data Scientist",category:"science",icon:"📊",description:"Analyze and interpret complex data to help organizations make informed decisions.",tags:["Analytics","Statistics","Machine Learning","High Earning"],salaryRange:"R500,000 - R1,500,000/year",requirements:["Bachelor's in Computer Science, Statistics, or Mathematics","Master's degree (often required)","Strong programming and statistical skills","Industry experience"],universities:["University of Cape Town (UCT)","University of the Witwatersrand (Wits)","University of Pretoria","Stellenbosch University","UNISA"],subjects:["Mathematics (minimum 70%)","Information Technology (recommended)","Physical Sciences (recommended)","English (minimum 60%)"],careerPath:["Complete matric with excellent maths","Study computer science, statistics, or mathematics","Complete postgraduate studies","Learn data science tools and techniques","Build portfolio of data projects","Apply for data science positions"],workEnvironment:"Tech companies, financial institutions, research organizations, consulting firms, remote work",progression:[{role:"Junior Data Scientist",experience:"0-2 years",salary:"R500k-R700k"},{role:"Data Scientist",experience:"2-4 years",salary:"R700k-R1M"},{role:"Senior Data Scientist",experience:"4-6 years",salary:"R1M-R1.3M"},{role:"Lead Data Scientist",experience:"6+ years",salary:"R1.3M-R1.8M"}],demand:"very-high",studyYears:4,relatedCareers:["data-analyst","machine-learning","business-intelligence"]},
+      {id:"environmental-scientist",title:"Environmental Scientist",category:"science",icon:"🌳",description:"Research and analyze environmental problems to find solutions for conservation and pollution control.",tags:["Research","Science","Sustainability","Fieldwork"],salaryRange:"R250,000 - R700,000/year",requirements:["Bachelor of Science (BSc) in Environmental Science or relevant major (3-4 years)","Honours degree often required for research roles","Field experience and lab skills"],universities:["University of KwaZulu-Natal (UKZN)","University of Stellenbosch","University of the Western Cape (UWC)","Rhodes University"],subjects:["Life Sciences (minimum 70%)","Physical Sciences (minimum 60%)","Mathematics (minimum 50%)","Geography (recommended)"],careerPath:["Complete matric with strong science subjects","Study BSc in Environmental Science","Pursue Honours or Master's for specialization","Work for NGOs, government, or mining companies","Advance in research or policy making"],workEnvironment:"Government regulatory bodies, environmental consulting, NGOs, mining and industry sectors, research institutions",progression:[{role:"Field Technician",experience:"0-2 years",salary:"R200k-R300k"},{role:"Environmental Scientist",experience:"2-5 years",salary:"R300k-R450k"},{role:"Senior Scientist",experience:"5-8 years",salary:"R450k-R600k"},{role:"Environmental Manager",experience:"8+ years",salary:"R600k-R800k"}],demand:"medium",studyYears:4,relatedCareers:["geologist","biotechnologist","chemist"]},
+      {id:"food-scientist",title:"Food Scientist",category:"science",icon:"🍕",description:"Research and develop food products, ensuring safety, quality, and nutritional value.",tags:["Food","Research","Quality Control","Development"],salaryRange:"R280,000 - R650,000/year",requirements:["BSc Honours in Food Science, Chemistry, or Analytical Science (4 years)","Excellent attention to detail and ability to follow strict protocols"],universities:["University of Pretoria (UP)","University of the Witwatersrand (Wits)","UNISA (via specialised modules)"],subjects:["Physical Sciences (minimum 70%)","Life Sciences (recommended)","Mathematics (minimum 60%)"],careerPath:["Complete Honours degree in a relevant science field","Apply to the South African Police Service (SAPS) Forensic Science Laboratory (FSL) or private labs","Specialize in ballistics, DNA, or toxicology"],workEnvironment:"SAPS Forensic Science Laboratories, private toxicology labs, government research facilities",progression:[{role:"Quality Control Technician",experience:"0-2 years",salary:"R280k-R380k"},{role:"Food Scientist",experience:"2-4 years",salary:"R380k-R500k"},{role:"Senior Food Scientist",experience:"4-6 years",salary:"R500k-R650k"},{role:"R&D Manager",experience:"6+ years",salary:"R650k-R850k"}],demand:"medium",studyYears:4,relatedCareers:["nutritionist","quality-assurance","product-developer"]},
+      {id:"marine-biologist",title:"Marine Biologist",category:"science",icon:"🦈",description:"Study the plants, animals, and microorganisms living in the ocean, and work towards marine conservation.",tags:["Research","Science","Conservation","Fieldwork"],salaryRange:"R220,000 - R550,000/year",requirements:["BSc Honours in Marine Biology or Zoology/Botany (4 years)","Diving certification (often required for fieldwork)","Passion for ocean conservation"],universities:["University of Cape Town (UCT)","Nelson Mandela University","University of KwaZulu-Natal (UKZN)"],subjects:["Life Sciences (minimum 70%)","Physical Sciences (minimum 60%)","Mathematics (minimum 50%)"],careerPath:["Complete relevant BSc Honours degree","Seek roles in government (DEA) or research institutes (SAAMBR)","Pursue a Master's or PhD for advanced research or academic positions"],workEnvironment:"Research vessels, coastal laboratories, aquariums, government marine departments, NGOs",progression:[{role:"Research Assistant",experience:"0-2 years",salary:"R220k-R380k"},{role:"Marine Biologist",experience:"2-4 years",salary:"R380k-R500k"},{role:"Senior Researcher",experience:"4-6 years",salary:"R500k-R650k"},{role:"Research Director",experience:"6+ years",salary:"R650k-R850k"}],demand:"low",studyYears:5,relatedCareers:["oceanographer","environmental-scientist","conservation-biologist"]},
+      {id:"forensic-scientist",title:"Forensic Scientist",category:"science",icon:"🔍",description:"Analyze physical evidence from crime scenes using scientific methods to assist law enforcement and the judicial system.",tags:["Science","Laboratory","Precision","Compliance"],salaryRange:"R300,000 - R750,000/year",requirements:["BSc Honours in Forensic Science, Chemistry, or Analytical Science (4 years)","Excellent attention to detail and ability to follow strict protocols"],universities:["University of Pretoria (UP)","University of the Witwatersrand (Wits)","UNISA (via specialised modules)"],subjects:["Physical Sciences (minimum 70%)","Life Sciences (recommended)","Mathematics (minimum 60%)"],careerPath:["Complete Honours degree in a relevant science field","Apply to the South African Police Service (SAPS) Forensic Science Laboratory (FSL) or private labs","Specialize in ballistics, DNA, or toxicology"],workEnvironment:"SAPS Forensic Science Laboratories, private toxicology labs, government research facilities",progression:[{role:"Laboratory Technician",experience:"0-2 years",salary:"R300k-R400k"},{role:"Forensic Scientist",experience:"2-4 years",salary:"R400k-R500k"},{role:"Senior Forensic Scientist",experience:"4-6 years",salary:"R500k-R650k"},{role:"Laboratory Manager",experience:"6+ years",salary:"R650k-R800k"}],demand:"medium",studyYears:4,relatedCareers:["criminologist","toxicologist","crime-scene-investigator"]},
+      {id:"astronomer",title:"Astronomer",category:"science",icon:"🔭",description:"Study celestial objects, space, and the physical universe through observation and theory.",tags:["Research","Physics","Mathematics","Space"],salaryRange:"R350,000 - R900,000/year",requirements:["Bachelor of Science in Physics/Astronomy (3 years)","Honours degree (1 year)","Master's degree (2 years)","PhD (often required)"],universities:["University of Cape Town (UCT)","University of the Witwatersrand (Wits)","University of Pretoria","Stellenbosch University"],subjects:["Mathematics (minimum 85%)","Physical Sciences (minimum 85%)","English (minimum 60%)","Any other subjects"],careerPath:["Complete matric with exceptional maths and science","Study BSc Physics/Astronomy","Complete Honours degree","Complete Master's degree","Complete PhD","Apply for research or academic positions"],workEnvironment:"Research institutions, universities, observatories, space agencies, planetariums",progression:[{role:"Research Assistant",experience:"0-2 years",salary:"R350k-R450k"},{role:"Astronomer",experience:"2-4 years",salary:"R450k-R600k"},{role:"Senior Astronomer",experience:"4-6 years",salary:"R600k-R800k"},{role:"Research Professor",experience:"6+ years",salary:"R800k-R1.2M"}],demand:"low",studyYears:8,relatedCareers:["astrophysicist","cosmologist","space-scientist"]},
+      {id:"meteorologist",title:"Meteorologist",category:"science",icon:"🌦️",description:"Study weather patterns and atmospheric conditions to forecast weather and climate changes.",tags:["Weather","Analysis","Forecasting","Science"],salaryRange:"R300,000 - R700,000/year",requirements:["Bachelor of Science in Meteorology (3 years)","Honours degree (1 year, often required)","Practical training","Computer modeling skills"],universities:["University of Pretoria","University of the Witwatersrand (Wits)","University of Cape Town (UCT)"],subjects:["Mathematics (minimum 70%)","Physical Sciences (minimum 70%)","Geography (recommended)","English (minimum 60%)"],careerPath:["Complete matric with strong maths and science","Study BSc Meteorology","Complete Honours degree","Gain practical training","Apply for meteorology positions","Develop specialized forecasting skills"],workEnvironment:"Weather services, aviation industry, media companies, research institutions, government agencies",progression:[{role:"Weather Observer",experience:"0-2 years",salary:"R300k-R400k"},{role:"Meteorologist",experience:"2-4 years",salary:"R400k-R550k"},{role:"Senior Meteorologist",experience:"4-6 years",salary:"R550k-R700k"},{role:"Chief Meteorologist",experience:"6+ years",salary:"R700k-R900k"}],demand:"medium",studyYears:4,relatedCareers:["climatologist","environmental-scientist","geographer"]},
+
+      // ===================================
+      // 7. CREATIVE (8 careers)
+      // ===================================
+      {id:"graphic-designer",title:"Graphic Designer",category:"creative",icon:"🎨",description:"Create visual content for brands, websites, print media, and digital platforms.",tags:["Design","Creativity","Visual Communication","Technical"],salaryRange:"R180,000 - R600,000/year",requirements:["Bachelor of Fine Arts (BFA) - 3-4 years","Diploma in Graphic Design (3 years)","Portfolio of creative work","Proficiency in design software"],universities:["University of Cape Town (Michaelis School)","University of the Witwatersrand (Wits)","Stellenbosch University","Vega School","Red & Yellow Creative School"],subjects:["Visual Arts (minimum 60%)","English (minimum 60%)","Mathematics (minimum 40%)","Design (if available)"],careerPath:["Complete matric with art subjects","Build creative portfolio","Study design or fine arts","Gain experience through internships","Start as junior designer","Build client base","Specialize or freelance"],workEnvironment:"Design agencies, advertising firms, corporate marketing, freelance, startups",progression:[{role:"Junior Designer",experience:"0-2 years",salary:"R150k-R250k"},{role:"Mid-Weight Designer",experience:"2-4 years",salary:"R250k-R400k"},{role:"Senior Designer",experience:"4-7 years",salary:"R400k-R600k"},{role:"Creative Director",experience:"7+ years",salary:"R600k-R900k"}],demand:"medium",studyYears:3,relatedCareers:["ux-ui-designer","filmmaker","photographer"]},
+      {id:"ux-ui-designer",title:"UI/UX Designer",category:"creative",icon:"📱",description:"Design user interfaces and experiences for digital products like websites and apps.",tags:["Design","Technology","User Research","Creative"],salaryRange:"R300,000 - R900,000/year",requirements:["Diploma in UX Design (2-3 years)","Bachelor's in Design or related field","Portfolio of work","Knowledge of design tools and user research"],universities:["Vega School","Open Window","University of Johannesburg (UJ)","CTI Education Group"],subjects:["English (minimum 60%)","Visual Art (recommended)","Mathematics (minimum 50%)","Information Technology (recommended)"],careerPath:["Complete matric with creative/tech subjects","Study UX design or related field","Build portfolio of projects","Learn design tools and user research methods","Apply for UX design positions","Develop specialized expertise"],workEnvironment:"Tech companies, design agencies, corporate IT departments, freelance, remote work",progression:[{role:"Junior UX Designer",experience:"0-2 years",salary:"R300k-R450k"},{role:"UX Designer",experience:"2-4 years",salary:"R450k-R650k"},{role:"Senior UX Designer",experience:"4-6 years",salary:"R650k-R900k"},{role:"UX Lead",experience:"6+ years",salary:"R900k-R1.2M"}],demand:"high",studyYears:3,relatedCareers:["graphic-designer","web-developer","product-manager"]},
+      {id:"content-creator",title:"Content Creator",category:"creative",icon:"🎥",description:"Produce engaging content for digital platforms including videos, blogs, and social media.",tags:["Content","Digital Media","Creative","Entrepreneurial"],salaryRange:"R150,000 - R600,000/year",requirements:["Portfolio of content","Digital media skills","Creativity and storytelling ability","Knowledge of social media platforms"],universities:["Vega School","AFDA","Various media and communication programs"],subjects:["English (minimum 60%)","Visual Art (recommended)","Dramatic Arts (recommended)","Any other creative subjects"],careerPath:["Develop content creation skills","Build portfolio and online presence","Gain followers and engagement","Apply for content creation positions or work freelance","Monetize content through various channels"],workEnvironment:"Media companies, marketing agencies, freelance, remote work, own business",progression:[{role:"Content Assistant",experience:"0-1 years",salary:"R150k-R250k"},{role:"Content Creator",experience:"1-3 years",salary:"R250k-R400k"},{role:"Senior Content Creator",experience:"3-5 years",salary:"R400k-R600k"},{role:"Content Director",experience:"5+ years",salary:"R600k-R800k"}],demand:"high",studyYears:2,relatedCareers:["social-media-manager","video-producer","digital-marketer"]},
+      {id:"game-designer",title:"Game Designer",category:"creative",icon:"🎮",description:"Create concepts, rules, and gameplay mechanics for video games.",tags:["Gaming","Design","Creative","Technical"],salaryRange:"R300,000 - R800,000/year",requirements:["Portfolio of game design concepts","Understanding of game mechanics and player psychology","Creative and technical skills"],universities:["The Animation School","AFDA","University of the Witwatersrand (Wits)","Durban University of Technology (DUT)"],subjects:["English (minimum 60%)","Mathematics (minimum 50%)","Visual Art (recommended)","Information Technology (recommended)"],careerPath:["Study game design or related field","Build portfolio of game concepts","Learn game development tools","Apply for game design positions","Advance to lead designer roles"],workEnvironment:"Game development studios, indie game companies, remote work, freelance",progression:[{role:"Junior Game Designer",experience:"0-2 years",salary:"R250k-R400k"},{role:"Game Designer",experience:"2-4 years",salary:"R400k-R600k"},{role:"Senior Game Designer",experience:"4-6 years",salary:"R600k-R800k"},{role:"Creative Director",experience:"6+ years",salary:"R800k-R1.2M"}],demand:"medium",studyYears:3,relatedCareers:["game-developer","level-designer","narrative-designer"]},
+      {id:"fashion-designer",title:"Fashion Designer",category:"creative",icon:"👗",description:"Create clothing, accessories, and footwear designs for production and sale.",tags:["Fashion","Creative","Design","Entrepreneurial"],salaryRange:"R200,000 - R800,000/year",requirements:["Diploma in Fashion Design (2-3 years)","Bachelor of Arts in Fashion Design (3 years)","Portfolio of work","Industry experience"],universities:["Elizabeth Galloway Academy","LISOF","Durban University of Technology (DUT)","Cape Peninsula University of Technology (CPUT)"],subjects:["English (minimum 50%)","Visual Art (recommended)","Mathematics (minimum 50%)","Any other creative subjects"],careerPath:["Complete matric with creative subjects","Study fashion design","Build portfolio of work","Gain industry experience","Apply for design positions or start own label","Develop specialized expertise"],workEnvironment:"Fashion houses, retail companies, manufacturing firms, freelance, own business",progression:[{role:"Assistant Designer",experience:"0-2 years",salary:"R200k-R300k"},{role:"Fashion Designer",experience:"2-4 years",salary:"R300k-R500k"},{role:"Senior Designer",experience:"4-6 years",salary:"R500k-R700k"},{role:"Design Director",experience:"6+ years",salary:"R700k-R1M"}],demand:"medium",studyYears:3,relatedCareers:["textile-designer","fashion-buyer","stylist"]},
+      {id:"interior-designer",title:"Interior Designer",category:"creative",icon:"🛋️",description:"Plan, research, and manage the design and decoration of internal spaces in commercial and residential buildings.",tags:["Design","Aesthetics","Planning","Client-facing"],salaryRange:"R250,000 - R700,000/year",requirements:["National Diploma or Bachelor's in Interior Design or Interior Architecture (3-4 years)","Portfolio of design concepts and projects","Proficiency in AutoCAD and 3D rendering software"],universities:["Design School of Southern Africa (DSSA)","University of Johannesburg (UJ)","Tshwane University of Technology (TUT)","CPUT"],subjects:["Visual Arts (recommended)","Technical Drawing (recommended)","Mathematics (minimum 40%)"],careerPath:["Complete a design qualification","Work as an assistant designer for an established firm","Gain experience across residential/commercial projects","Start own practice or become a senior design manager"],workEnvironment:"Design studios, construction sites, client meetings, showrooms",progression:[{role:"Assistant Designer",experience:"0-2 years",salary:"R200k-R350k"},{role:"Interior Designer",experience:"2-4 years",salary:"R350k-R550k"},{role:"Senior Interior Designer",experience:"4-6 years",salary:"R550k-R700k"},{role:"Design Director",experience:"6+ years",salary:"R700k-R900k"}],demand:"medium",studyYears:3,relatedCareers:["architect","furniture-designer","set-designer"]},
+      {id:"animator",title:"Animator/Motion Graphics Artist",category:"creative",icon:"👾",description:"Create animated characters, visual effects, and dynamic graphics for film, gaming, and digital media.",tags:["Animation","Technical","Creativity","Software"],salaryRange:"R280,000 - R900,000/year",requirements:["Diploma or Bachelor's in Animation, Digital Media, or Film","Strong portfolio demonstrating character animation, 3D modelling, or motion graphics skills","Proficiency in software like Maya, Blender, or After Effects"],universities:["The Animation School (Pvt)","AFDA","University of the Witwatersrand (Wits) School of Arts"],subjects:["Visual Arts (recommended)","Mathematics (minimum 50%)","Information Technology (recommended)"],careerPath:["Study animation or digital arts","Build a technical and artistic portfolio","Start as a junior animator/clean-up artist","Specialize in 2D, 3D, or motion graphics for film, games, or commercials"],workEnvironment:"Animation studios, game development houses, post-production facilities, freelance",progression:[{role:"Junior Animator",experience:"0-2 years",salary:"R250k-R350k"},{role:"Animator",experience:"2-4 years",salary:"R350k-R500k"},{role:"Senior Animator",experience:"4-6 years",salary:"R500k-R700k"},{role:"Animation Director",experience:"6+ years",salary:"R700k-R1M"}],demand:"medium",studyYears:3,relatedCareers:["game-developer","vfx-artist","storyboard-artist"]},
+      {id:"photographer",title:"Photographer (Commercial)",category:"creative",icon:"📸",description:"Capture high-quality images for advertising, fashion, journalism, or private clients.",tags:["Visual Arts","Creative","Technical","Freelance"],salaryRange:"R100,000 - R700,000/year (Highly variable/Freelance)",requirements:["Portfolio and proven technical skill (often self-taught or via short courses)","Diploma/Degree in Photography (beneficial)","Strong understanding of lighting, composition, and post-production"],universities:["Vega School","CityVarsity","Nelson Mandela University (NMU)","Stellenbosch Academy of Design"],subjects:["Visual Arts (recommended)","English (minimum 60%)"],careerPath:["Build a robust portfolio","Assist established photographers","Specialize in a niche (e.g., product, weddings, fashion)","Market services and build a client base (often freelance)"],workEnvironment:"Studio, outdoors/on-location, client offices, remote editing",progression:[{role:"Assistant Photographer",experience:"0-1 years",salary:"R150k-R250k"},{role:"Photographer",experience:"1-3 years",salary:"R250k-R400k"},{role:"Established Photographer",experience:"3-5 years",salary:"R400k-R600k"},{role:"Studio Owner",experience:"5+ years",salary:"R600k-R800k"}],demand:"medium",studyYears:2,relatedCareers:["photojournalist","videographer","photo-editor"]},
+
+      // ===================================
+      // 8. TOURISM (8 careers)
+      // ===================================
+      {id:"tour-guide",title:"Tour Guide",category:"tourism",icon:"🗺️",description:"Lead and educate visitors on tours of attractions, historical sites, and natural areas.",tags:["Tourism","Communication","Culture","Outdoors"],salaryRange:"R120,000 - R350,000/year",requirements:["Tour Guide certification","Knowledge of local attractions and history","Communication and customer service skills"],universities:["Various tourism colleges","CATHSSETA accredited programs"],subjects:["English (minimum 50%)","Geography (recommended)","History (recommended)","Additional languages (beneficial)"],careerPath:["Complete tour guide certification","Gain knowledge of local attractions","Develop communication and guiding skills","Apply for tour guide positions","Specialize in specific types of tours"],workEnvironment:"Tour companies, attractions, national parks, freelance guiding",progression:[{role:"Assistant Guide",experience:"0-1 years",salary:"R100k-R150k"},{role:"Tour Guide",experience:"1-3 years",salary:"R150k-R250k"},{role:"Senior Guide",experience:"3-5 years",salary:"R250k-R350k"},{role:"Tour Manager",experience:"5+ years",salary:"R350k-R500k"}],demand:"medium",studyYears:1,relatedCareers:["travel-agent","tour-operator","cultural-interpreter"]},
+      {id:"hotel-manager",title:"Hotel Manager",category:"tourism",icon:"🏨",description:"Oversee hotel operations including guest services, staff management, and facility maintenance.",tags:["Hospitality","Management","Customer Service","Operations"],salaryRange:"R300,000 - R800,000/year",requirements:["Diploma or degree in Hospitality Management","Experience in hotel operations","Management and customer service skills"],universities:["University of Johannesburg (UJ)","Cape Peninsula University of Technology (CPUT)","Durban University of Technology (DUT)","Various hospitality schools"],subjects:["English (minimum 60%)","Mathematics (minimum 50%)","Business Studies (recommended)","Additional languages (beneficial)"],careerPath:["Study hospitality management","Gain experience in hotel operations","Develop management skills","Apply for hotel management positions","Advance to senior management roles"],workEnvironment:"Hotels, resorts, lodges, hospitality groups",progression:[{role:"Assistant Manager",experience:"0-2 years",salary:"R250k-R400k"},{role:"Hotel Manager",experience:"2-4 years",salary:"R400k-R600k"},{role:"Senior Hotel Manager",experience:"4-6 years",salary:"R600k-R800k"},{role:"Regional Manager",experience:"6+ years",salary:"R800k-R1.1M"}],demand:"medium",studyYears:3,relatedCareers:["restaurant-manager","event-planner","hospitality-consultant"]},
+      {id:"event-planner",title:"Event Planner",category:"tourism",icon:"🎉",description:"Organize and coordinate events such as conferences, weddings, and corporate functions.",tags:["Events","Organization","Creative","Client Service"],salaryRange:"R200,000 - R600,000/year",requirements:["Diploma in Event Management","Organization and planning skills","Creativity and attention to detail"],universities:["Vega School","IIE Rosebank College","Various event management programs"],subjects:["English (minimum 60%)","Business Studies (recommended)","Visual Art (recommended)","Any other subjects"],careerPath:["Study event management","Gain experience through internships","Develop planning and coordination skills","Apply for event planning positions","Start own event planning business"],workEnvironment:"Event companies, hotels, corporate events departments, freelance",progression:[{role:"Event Assistant",experience:"0-1 years",salary:"R150k-R250k"},{role:"Event Planner",experience:"1-3 years",salary:"R250k-R400k"},{role:"Senior Event Planner",experience:"3-5 years",salary:"R400k-R600k"},{role:"Event Director",experience:"5+ years",salary:"R600k-R800k"}],demand:"medium",studyYears:2,relatedCareers:["wedding-planner","conference-organizer","venue-coordinator"]},
+      {id:"travel-agent",title:"Travel Agent",category:"tourism",icon:"✈️",description:"Assist clients with travel arrangements including flights, accommodation, and tours.",tags:["Travel","Customer Service","Planning","Sales"],salaryRange:"R180,000 - R450,000/year",requirements:["Travel and Tourism qualification","Knowledge of travel destinations and booking systems","Customer service and sales skills"],universities:["Various tourism colleges","IIE Rosebank College","CTI Education Group"],subjects:["English (minimum 60%)","Geography (recommended)","Additional languages (beneficial)","Any other subjects"],careerPath:["Study travel and tourism","Learn booking systems and destinations","Gain customer service experience","Apply for travel agent positions","Specialize in specific types of travel"],workEnvironment:"Travel agencies, tour operators, corporate travel departments, freelance",progression:[{role:"Travel Consultant",experience:"0-2 years",salary:"R150k-R250k"},{role:"Travel Agent",experience:"2-4 years",salary:"R250k-R350k"},{role:"Senior Travel Agent",experience:"4-6 years",salary:"R350k-R450k"},{role:"Travel Agency Manager",experience:"6+ years",salary:"R450k-R600k"}],demand:"medium",studyYears:2,relatedCareers:["tour-operator","travel-consultant","destination-specialist"]},
+      {id:"safari-guide",title:"Safari Guide",category:"tourism",icon:"🦁",description:"Lead wildlife viewing experiences in game reserves and national parks.",tags:["Wildlife","Outdoors","Adventure","Conservation"],salaryRange:"R150,000 - R400,000/year",requirements:["FGASA (Field Guides Association of Southern Africa) certification","Knowledge of wildlife and ecology","Driving and outdoor skills"],universities:["Various FGASA accredited training providers","Wildlife and guiding schools"],subjects:["English (minimum 50%)","Life Sciences (recommended)","Geography (recommended)","Any other subjects"],careerPath:["Complete FGASA certification","Gain knowledge of local wildlife","Develop guiding and tracking skills","Apply for safari guide positions","Advance to senior guiding roles"],workEnvironment:"Game reserves, national parks, private lodges, safari companies",progression:[{role:"Apprentice Guide",experience:"0-1 years",salary:"R120k-R200k"},{role:"Safari Guide",experience:"1-3 years",salary:"R200k-R300k"},{role:"Senior Safari Guide",experience:"3-5 years",salary:"R300k-R400k"},{role:"Head Guide",experience:"5+ years",salary:"R400k-R550k"}],demand:"medium",studyYears:1,relatedCareers:["field-guide","wildlife-researcher","ecotourism-specialist"]},
+      {id:"culinary-arts",title:"Chef",category:"tourism",icon:"👨‍🍳",description:"Prepare and create meals in restaurants, hotels, and other food service establishments.",tags:["Culinary","Creative","Food","Hospitality"],salaryRange:"R180,000 - R600,000/year",requirements:["Diploma in Culinary Arts","Cooking and food preparation skills","Creativity and attention to detail"],universities:["The International Hotel School","Prue Leith Chef's Academy","Various culinary schools"],subjects:["English (minimum 50%)","Mathematics (minimum 50%)","Hospitality Studies (if available)","Any other subjects"],careerPath:["Study culinary arts","Gain kitchen experience","Develop cooking and management skills","Apply for chef positions","Advance to head chef or executive chef roles"],workEnvironment:"Restaurants, hotels, catering companies, cruise ships, private chef",progression:[{role:"Commis Chef",experience:"0-1 years",salary:"R150k-R220k"},{role:"Chef de Partie",experience:"1-3 years",salary:"R220k-R350k"},{role:"Sous Chef",experience:"3-5 years",salary:"R350k-R500k"},{role:"Executive Chef",experience:"5+ years",salary:"R500k-R700k"}],demand:"medium",studyYears:2,relatedCareers:["pastry-chef","food-stylist","restaurant-manager"]},
+      {id:"adventure-tourism",title:"Adventure Tourism Guide",category:"tourism",icon:"🧗",description:"Lead and facilitate adventure activities such as hiking, rafting, and climbing.",tags:["Adventure","Outdoors","Fitness","Safety"],salaryRange:"R150,000 - R400,000/year",requirements:["First aid and safety certifications","Specific activity certifications (e.g., climbing, rafting)","Fitness and outdoor skills"],universities:["Various adventure tourism training providers","Outdoor leadership programs"],subjects:["English (minimum 50%)","Life Sciences (recommended)","Physical Education (recommended)","Any other subjects"],careerPath:["Obtain activity-specific certifications","Gain first aid and safety training","Develop guiding and leadership skills","Apply for adventure tourism positions","Specialize in specific adventure activities"],workEnvironment:"Adventure tourism companies, outdoor centers, resorts, freelance guiding",progression:[{role:"Assistant Guide",experience:"0-1 years",salary:"R120k-R200k"},{role:"Adventure Guide",experience:"1-3 years",salary:"R200k-R300k"},{role:"Senior Adventure Guide",experience:"3-5 years",salary:"R300k-R400k"},{role:"Adventure Program Manager",experience:"5+ years",salary:"R400k-R550k"}],demand:"medium",studyYears:1,relatedCareers:["outdoor-instructor","sports-coach","ecotourism-guide"]},
+      {id:"cultural-tourism",title:"Cultural Tourism Specialist",category:"tourism",icon:"🏛️",description:"Develop and promote tourism experiences focused on cultural heritage and local communities.",tags:["Culture","Heritage","Community","Tourism Development"],salaryRange:"R250,000 - R550,000/year",requirements:["Knowledge of cultural heritage and tourism","Community engagement skills","Tourism development and marketing"],universities:["University of Johannesburg (UJ)","University of Pretoria","Various tourism and heritage programs"],subjects:["English (minimum 60%)","History (recommended)","Geography (recommended)","Additional languages (beneficial)"],careerPath:["Study tourism, heritage, or related field","Gain understanding of cultural tourism","Develop community engagement skills","Apply for cultural tourism positions","Advance to tourism development roles"],workEnvironment:"Tourism boards, cultural organizations, community tourism projects, government departments",progression:[{role:"Cultural Tourism Assistant",experience:"0-2 years",salary:"R200k-R300k"},{role:"Cultural Tourism Specialist",experience:"2-4 years",salary:"R300k-R450k"},{role:"Senior Cultural Tourism Specialist",experience:"4-6 years",salary:"R450k-R550k"},{role:"Cultural Tourism Manager",experience:"6+ years",salary:"R550k-R700k"}],demand:"medium",studyYears:3,relatedCareers:["heritage-manager","community-development","tour-guide"]},
+
+      // ===================================
+      // 9. AGRICULTURE (8 careers)
+      // ===================================
+      {id:"agronomist",title:"Agronomist",category:"agriculture",icon:"🌾",description:"Research and improve crop production methods, soil management, and sustainable farming practices.",tags:["Agriculture","Science","Sustainability","Research"],salaryRange:"R300,000 - R700,000/year",requirements:["Bachelor of Science in Agriculture or Agronomy","Knowledge of crop science and soil management","Research and analytical skills"],universities:["University of Pretoria","Stellenbosch University","University of KwaZulu-Natal","University of the Free State"],subjects:["Mathematics (minimum 60%)","Physical Sciences (minimum 60%)","Life Sciences (minimum 60%)","English (minimum 60%)"],careerPath:["Study agriculture or agronomy","Gain field and research experience","Apply for agronomy positions","Develop specialized crop expertise","Advance to research or management roles"],workEnvironment:"Farming operations, agricultural companies, research institutions, government agriculture departments",progression:[{role:"Assistant Agronomist",experience:"0-2 years",salary:"R250k-R400k"},{role:"Agronomist",experience:"2-4 years",salary:"R400k-R550k"},{role:"Senior Agronomist",experience:"4-6 years",salary:"R550k-R700k"},{role:"Agricultural Research Manager",experience:"6+ years",salary:"R700k-R900k"}],demand:"medium",studyYears:4,relatedCareers:["crop-scientist","soil-scientist","agricultural-consultant"]},
+      {id:"farm-manager",title:"Farm Manager",category:"agriculture",icon:"🚜",description:"Oversee farming operations including crop production, livestock management, and farm business.",tags:["Agriculture","Management","Operations","Business"],salaryRange:"R250,000 - R600,000/year",requirements:["Diploma or degree in Agriculture or Farm Management","Knowledge of farming operations and business","Management and decision-making skills"],universities:["University of Pretoria","Stellenbosch University","Nelson Mandela University","Various agricultural colleges"],subjects:["Mathematics (minimum 50%)","Life Sciences (recommended)","Business Studies (recommended)","English (minimum 50%)"],careerPath:["Study agriculture or farm management","Gain farming experience","Develop management skills","Apply for farm manager positions","Advance to larger farm operations or agricultural management"],workEnvironment:"Farms, agricultural companies, cooperatives, agribusiness",progression:[{role:"Assistant Farm Manager",experience:"0-2 years",salary:"R200k-R350k"},{role:"Farm Manager",experience:"2-4 years",salary:"R350k-R500k"},{role:"Senior Farm Manager",experience:"4-6 years",salary:"R500k-R600k"},{role:"Agricultural Operations Manager",experience:"6+ years",salary:"R600k-R800k"}],demand:"medium",studyYears:3,relatedCareers:["agricultural-manager","production-manager","farm-consultant"]},
+      {id:"agricultural-economist",title:"Agricultural Economist",category:"agriculture",icon:"📈",description:"Analyze economic factors affecting agriculture and develop strategies for farm business success.",tags:["Agriculture","Economics","Analysis","Business"],salaryRange:"R350,000 - R800,000/year",requirements:["Bachelor's degree in Agricultural Economics or Economics","Knowledge of agricultural markets and policy","Analytical and economic modeling skills"],universities:["University of Pretoria","Stellenbosch University","University of the Free State","University of KwaZulu-Natal"],subjects:["Mathematics (minimum 70%)","Economics (recommended)","Business Studies (recommended)","English (minimum 60%)"],careerPath:["Study agricultural economics or economics","Gain understanding of agricultural markets","Develop economic analysis skills","Apply for agricultural economics positions","Advance to policy or consulting roles"],workEnvironment:"Government departments, agricultural companies, research institutions, financial institutions",progression:[{role:"Agricultural Economics Assistant",experience:"0-2 years",salary:"R300k-R450k"},{role:"Agricultural Economist",experience:"2-4 years",salary:"R450k-R600k"},{role:"Senior Agricultural Economist",experience:"4-6 years",salary:"R600k-R750k"},{role:"Agricultural Policy Director",experience:"6+ years",salary:"R750k-R950k"}],demand:"medium",studyYears:4,relatedCareers:["agricultural-policy","farm-business-consultant","commodity-analyst"]},
+      {id:"livestock-specialist",title:"Livestock Specialist",category:"agriculture",icon:"🐄",description:"Manage and improve livestock production including animal health, breeding, and nutrition.",tags:["Livestock","Animal Science","Management","Sustainability"],salaryRange:"R280,000 - R650,000/year",requirements:["Diploma or degree in Animal Science or Livestock Management","Knowledge of animal health and production","Practical livestock management skills"],universities:["University of Pretoria","Stellenbosch University","University of the Free State","Various agricultural colleges"],subjects:["Mathematics (minimum 50%)","Life Sciences (minimum 60%)","Physical Sciences (recommended)","English (minimum 50%)"],careerPath:["Study animal science or livestock management","Gain practical livestock experience","Develop animal health and production skills","Apply for livestock specialist positions","Advance to management or consulting roles"],workEnvironment:"Livestock farms, agricultural companies, veterinary services, research institutions",progression:[{role:"Livestock Assistant",experience:"0-2 years",salary:"R220k-R350k"},{role:"Livestock Specialist",experience:"2-4 years",salary:"R350k-R500k"},{role:"Senior Livestock Specialist",experience:"4-6 years",salary:"R500k-R650k"},{role:"Livestock Production Manager",experience:"6+ years",salary:"R650k-R850k"}],demand:"medium",studyYears:3,relatedCareers:["veterinarian","animal-nutritionist","livestock-geneticist"]},
+      {id:"horticulturist",title:"Horticulturist",category:"agriculture",icon:"🌷",description:"Cultivate and manage plants for food, medicinal, ornamental, and environmental purposes.",tags:["Plants","Gardening","Sustainability","Science"],salaryRange:"R250,000 - R550,000/year",requirements:["Diploma or degree in Horticulture","Knowledge of plant science and cultivation","Practical gardening and plant management skills"],universities:["University of Pretoria","Stellenbosch University","Cape Peninsula University of Technology (CPUT)","Various agricultural colleges"],subjects:["Mathematics (minimum 50%)","Life Sciences (minimum 60%)","Physical Sciences (recommended)","English (minimum 50%)"],careerPath:["Study horticulture","Gain practical plant cultivation experience","Develop specialized horticultural skills","Apply for horticulture positions","Advance to management or specialized roles"],workEnvironment:"Nurseries, botanical gardens, landscaping companies, agricultural companies, research institutions",progression:[{role:"Horticulture Assistant",experience:"0-2 years",salary:"R200k-R300k"},{role:"Horticulturist",experience:"2-4 years",salary:"R300k-R450k"},{role:"Senior Horticulturist",experience:"4-6 years",salary:"R450k-R550k"},{role:"Horticulture Manager",experience:"6+ years",salary:"R550k-R700k"}],demand:"medium",studyYears:3,relatedCareers:["landscape-architect","botanist","nursery-manager"]},
+      {id:"agricultural-technologist",title:"Agricultural Technologist",category:"agriculture",icon:"🔬",description:"Apply technology to improve agricultural processes including precision farming and automation.",tags:["Agriculture","Technology","Innovation","Precision Farming"],salaryRange:"R300,000 - R700,000/year",requirements:["Diploma or degree in Agricultural Technology or related field","Knowledge of agricultural technology and systems","Technical and problem-solving skills"],universities:["University of Pretoria","Stellenbosch University","Tshwane University of Technology (TUT)","Various technical institutions"],subjects:["Mathematics (minimum 60%)","Physical Sciences (minimum 60%)","Information Technology (recommended)","English (minimum 50%)"],careerPath:["Study agricultural technology","Gain understanding of farming systems","Develop technical skills","Apply for agricultural technology positions","Specialize in specific agricultural technologies"],workEnvironment:"Agricultural companies, technology providers, research institutions, farming operations",progression:[{role:"Agricultural Technology Assistant",experience:"0-2 years",salary:"R250k-R400k"},{role:"Agricultural Technologist",experience:"2-4 years",salary:"R400k-R550k"},{role:"Senior Agricultural Technologist",experience:"4-6 years",salary:"R550k-R700k"},{role:"Agricultural Technology Manager",experience:"6+ years",salary:"R700k-R900k"}],demand:"medium",studyYears:3,relatedCareers:["precision-agriculture","agricultural-engineering","farm-automation"]},
+      {id:"food-safety",title:"Food Safety Inspector",category:"agriculture",icon:"🥫",description:"Ensure food products meet safety standards and regulations throughout the production chain.",tags:["Food Safety","Regulations","Inspection","Quality Control"],salaryRange:"R280,000 - R600,000/year",requirements:["Diploma or degree in Food Science, Agriculture, or related field","Knowledge of food safety regulations","Inspection and analytical skills"],universities:["University of Pretoria","Stellenbosch University","Cape Peninsula University of Technology (CPUT)","Various food science programs"],subjects:["Mathematics (minimum 50%)","Life Sciences (minimum 60%)","Physical Sciences (recommended)","English (minimum 60%)"],careerPath:["Study food science, agriculture, or related field","Gain understanding of food safety regulations","Develop inspection and analytical skills","Apply for food safety positions","Advance to senior inspection or management roles"],workEnvironment:"Government departments, food processing companies, agricultural companies, certification bodies",progression:[{role:"Food Safety Assistant",experience:"0-2 years",salary:"R220k-R350k"},{role:"Food Safety Inspector",experience:"2-4 years",salary:"R350k-R500k"},{role:"Senior Food Safety Inspector",experience:"4-6 years",salary:"R500k-R600k"},{role:"Food Safety Manager",experience:"6+ years",salary:"R600k-R800k"}],demand:"medium",studyYears:3,relatedCareers:["quality-assurance","food-scientist","regulatory-affairs"]},
+      {id:"sustainable-agriculture",title:"Sustainable Agriculture Specialist",category:"agriculture",icon:"🌱",description:"Develop and promote farming practices that are environmentally sustainable and socially responsible.",tags:["Sustainability","Agriculture","Environment","Conservation"],salaryRange:"R300,000 - R650,000/year",requirements:["Diploma or degree in Agriculture, Environmental Science, or related field","Knowledge of sustainable farming practices","Understanding of environmental and social impacts"],universities:["University of Pretoria","Stellenbosch University","University of KwaZulu-Natal","Nelson Mandela University"],subjects:["Mathematics (minimum 50%)","Life Sciences (minimum 60%)","Geography (recommended)","English (minimum 60%)"],careerPath:["Study agriculture, environmental science, or related field","Gain understanding of sustainable practices","Develop conservation and farming skills","Apply for sustainable agriculture positions","Advance to consulting or management roles"],workEnvironment:"Agricultural companies, NGOs, government departments, research institutions, consulting",progression:[{role:"Sustainable Agriculture Assistant",experience:"0-2 years",salary:"R250k-R400k"},{role:"Sustainable Agriculture Specialist",experience:"2-4 years",salary:"R400k-R550k"},{role:"Senior Sustainable Agriculture Specialist",experience:"4-6 years",salary:"R550k-R650k"},{role:"Sustainability Manager",experience:"6+ years",salary:"R650k-R850k"}],demand:"medium",studyYears:3,relatedCareers:["environmental-scientist","conservation-agriculture","organic-farming"]}
+    ];
+
+    /* ====================  USER PROFILE & LOCAL STORAGE  ==================== */
+    let userProfile = {
+      savedCareers: [],
+      compareList: [],
+      quizHistory: [],
+      preferences: {
+        location: "Any",
+        studyBudget: "medium",
+        learningStyle: "practical"
+      }
+    };
+
+    function loadUserData() {
+      const saved = localStorage.getItem('careerPathSA_user');
+      if (saved) {
+        userProfile = { ...userProfile, ...JSON.parse(saved) };
+      }
+      updateSaveAndCompareButtons();
+    }
+
+    function saveUserData() {
+      localStorage.setItem('careerPathSA_user', JSON.stringify(userProfile));
+    }
+
+    /* ====================  SAVE & COMPARE FUNCTIONS  ==================== */
+    function saveCareer(careerId) {
+      if (!userProfile.savedCareers.includes(careerId)) {
+        userProfile.savedCareers.push(careerId);
+        saveUserData();
+        updateSaveAndCompareButtons();
+        showNotification('Career saved to your list!');
+      } else {
+        userProfile.savedCareers = userProfile.savedCareers.filter(id => id !== careerId);
+        saveUserData();
+        updateSaveAndCompareButtons();
+        showNotification('Career removed from saved list.');
+      }
+    }
+
+    function addToCompare(careerId) {
+      if (userProfile.compareList.length >= 3) {
+        showNotification('You can only compare up to 3 careers at once.');
+        return;
+      }
+      
+      if (!userProfile.compareList.includes(careerId)) {
+        userProfile.compareList.push(careerId);
+        saveUserData();
+        updateSaveAndCompareButtons();
+        showNotification('Career added to comparison!');
+      } else {
+        userProfile.compareList = userProfile.compareList.filter(id => id !== careerId);
+        saveUserData();
+        updateSaveAndCompareButtons();
+        showNotification('Career removed from comparison.');
+      }
+    }
+
+    function clearComparison() {
+      userProfile.compareList = [];
+      saveUserData();
+      updateSaveAndCompareButtons();
+      hideComparison();
+      showNotification('Comparison cleared.');
+    }
+
+    function showComparison() {
+      document.getElementById('compareSection').style.display = 'block';
+      document.getElementById('heroSection').style.display = 'none';
+      document.getElementById('careersListSection').style.display = 'none';
+      document.getElementById('careerDetailSection').style.display = 'none';
+      
+      const compareContainer = document.getElementById('compareContainer');
+      const careersToCompare = careersData.filter(career => 
+        userProfile.compareList.includes(career.id)
+      );
+      
+      if (careersToCompare.length === 0) {
+        compareContainer.innerHTML = '<p>No careers to compare. Add careers using the "Compare" button.</p>';
+        return;
+      }
+      
+      compareContainer.innerHTML = careersToCompare.map(career => `
+        <div class="compare-card">
+          <h3>${career.title} ${career.icon}</h3>
+          <p>${career.description}</p>
+          <div class="salary-range">${career.salaryRange}</div>
+          <div class="career-tags">${career.tags.map(tag => `<span class="career-tag">${tag}</span>`).join('')}</div>
+          <div class="quick-facts">
+            <div class="fact-card">
+              <h4>📚 Study Time</h4>
+              <p>${career.studyYears} years</p>
+            </div>
+            <div class="fact-card">
+              <h4>💼 Demand</h4>
+              <p>${career.demand === 'very-high' ? 'Very High' : career.demand === 'high' ? 'High' : 'Medium'}</p>
+            </div>
+          </div>
+          <button onclick="addToCompare('${career.id}')" style="background:#ef4444;color:white;border:none;padding:0.5rem 1rem;border-radius:6px;cursor:pointer;width:100%;margin-top:1rem;">Remove from Compare</button>
+        </div>
+      `).join('');
+      
+      window.scrollTo(0, 0);
+    }
+
+    function hideComparison() {
+      document.getElementById('compareSection').style.display = 'none';
+      document.getElementById('heroSection').style.display = 'block';
+      document.getElementById('careersListSection').style.display = 'block';
+    }
+
+    function updateSaveAndCompareButtons() {
+      document.querySelectorAll('.save-btn').forEach(btn => {
+        const careerId = btn.getAttribute('data-career-id');
+        if (userProfile.savedCareers.includes(careerId)) {
+          btn.classList.add('saved');
+          btn.textContent = '💾 Saved';
+        } else {
+          btn.classList.remove('saved');
+          btn.textContent = '💾 Save';
+        }
+      });
+      
+      document.querySelectorAll('.compare-btn').forEach(btn => {
+        const careerId = btn.getAttribute('data-career-id');
+        if (userProfile.compareList.includes(careerId)) {
+          btn.classList.add('added');
+          btn.textContent = '⚖️ Added';
+        } else {
+          btn.classList.remove('added');
+          btn.textContent = '⚖️ Compare';
+        }
+      });
+      
+      // Update compare section visibility
+      if (userProfile.compareList.length > 0) {
+        document.querySelector('.compare-section').style.display = 'block';
+      }
+    }
+
+    /* ====================  ENHANCED QUIZ SYSTEM  ==================== */
+    function tagMatch(choice){
+      const map={
+        math:["Numerical","Problem Solving","Technical","Analysis"],
+        science:["Technical","Research","Problem Solving","Science"],
+        "life-science":["Life Sciences","Patient Care","Medicine","Mental Health","Science"],
+        accounting:["Finance","Compliance","Analysis"],
+        languages:["Communication","Legal","Writing","Storytelling"],
+        art:["Creativity","Design","Visual Communication","Aesthetics"],
+        it:["Programming","Technical","Innovation","Analytics","Infrastructure"],
+        business:["Finance","Strategy","Brand Management","Leadership","Analytics","Management","Investment"], 
+        geography:["Research","Planning","Sustainability","Geology"],
+        history:["Research","Legal"],
+        
+        office:["Office","Corporate","Analysis","Finance","Planning","Policy","Management"], 
+        outdoors:["Construction","Fieldwork","Geology","Agriculture","Tourism"],
+        lab:["Research","Analytics","Science","Laboratory"],
+        hospital:["Patient Care","Medicine","Mental Health","Therapy"],
+        school:["Education","Communication","Leadership"],
+        studio:["Design","Creativity","Production"],
+        remote:["Programming","Technical","Analytics","Communication"],
+        site:["Construction","Engineering","Technical","Fieldwork"],
+        
+        team:["Communication","Collaboration","Management","People"], 
+        solo:["Research","Analysis","Design"],
+        lead:["Leadership","Strategy","Management","Policy"], 
+        client:["Communication","Consulting","Client-facing","Tourism","Hospitality"],
+        hands:["Technical","Surgery","Construction","Fieldwork","Hands-on","Therapy","Agriculture"],
+        analytical:["Analysis","Research","Problem Solving","Analytics","Numerical"],
+        creative:["Creativity","Design","Innovation","Visual Communication","Aesthetics","Storytelling"],
+        routine:["Compliance","Structured","Policy","Precision"], 
+        
+        problem:["Problem Solving"],
+        communication:["Communication"],
+        creativity:["Creativity"],
+        leadership:["Leadership"],
+        technical:["Programming","Technical","IT","Software"],
+        numerical:["Analysis","Statistics","Numerical","Analytics","Finance"],
+        empathy:["Patient Care","Compassion","Mental Health","People","Therapy"], 
+        precision:["Compliance","Detail","Precision","Science"],
+        
+        health:["Patient Care","Medicine","Mental Health","Nutrition","Rehabilitation"],
+        tech:["Programming","Innovation","Technical","Infrastructure","AI"],
+        business:["Finance","Strategy","Brand Management","Analytics","Management","Investment","Logistics"], 
+        education:["Education","Training","Leadership","Research"],
+        design:["Design","Visual Communication","Creativity","Planning","Aesthetics"],
+        science:["Research","Analysis","Technical","Science","Sustainability","Geology"],
+        construction:["Construction","Engineering","Technical","Planning"],
+        social:["Community","Mental Health","Education","Sustainability","People","Conservation"],
+        tourism:["Hospitality","Tourism","Customer Service","Culture","Adventure"],
+        agriculture:["Agriculture","Farming","Sustainability","Environment","Food Production"],
+        
+        modest:["Stability"],
+        comfortable:["Balance"],
+        high:["High Earning"],
+        "very-high":["High Earning","Status","Investment"], 
+        flexible:["Freelance","Independence"],
+        diploma:["Technical","Practical"],
+        degree:["Analysis","Strategy","Communication"],
+        honours:["Research","Specialization"],
+        professional:["Compliance","Legal","Finance","Investment"], 
+        portfolio:["Design","Creativity","Programming","Visual Arts"],
+        helping:["Patient Care","Compassion","Education","People","Therapy"], 
+        innovation:["Innovation","Programming","Design","AI"],
+        security:["Stability","Compliance","Finance"],
+        recognition:["Status","Leadership"],
+        balance:["Balance","Work-Life"],
+        autonomy:["Independence","Freelance","Autonomy"],
+        challenge:["Problem Solving","Research","Technical","Analysis"],
+        stability:["Stability","Compliance","Policy"] 
+      };
+      return map[choice]||[];
+    }
+
+    function handleQuiz(e){
+      e.preventDefault();
+      const f=e.target;
+      const answers=[
+        ...tagMatch(f.subject.value),
+        ...tagMatch(f.setting.value),
+        ...tagMatch(f.style.value),
+        ...tagMatch(f.skills.value),
+        ...tagMatch(f.interest.value),
+        ...tagMatch(f.income.value),
+        ...tagMatch(f.study.value),
+        ...tagMatch(f.values.value)
+      ];
+
+      // Enhanced scoring with weights
+      const weights = {
+        interest: 3,
+        skills: 2,
+        values: 2,
+        subject: 1.5,
+        setting: 1,
+        style: 1,
+        income: 1,
+        study: 1
+      };
+
+      const normalizedAnswers = answers.map(a => a.toLowerCase().trim());
+
+      careersData.forEach(c => {
+        const careerTagsLower = c.tags.map(tag => tag.toLowerCase().trim());
+        
+        c._score = normalizedAnswers.reduce((score, answerKeyword) => {
+          if (careerTagsLower.includes(answerKeyword)) {
+            return score + 1;
+          }
+          if (careerTagsLower.some(t => t.startsWith(answerKeyword) && answerKeyword.length > 3)) {
+            return score + 1;
+          }
+          return score;
+        }, 0);
+
+        // Bonus for category match with interest
+        if (f.interest.value === 'health' && c.category === 'healthcare') c._score += weights.interest;
+        if (f.interest.value === 'tech' && c.category === 'technology') c._score += weights.interest;
+        if (f.interest.value === 'business' && c.category === 'business') c._score += weights.interest;
+        if (f.interest.value === 'education' && c.category === 'education') c._score += weights.interest;
+        if (f.interest.value === 'design' && c.category === 'creative') c._score += weights.interest;
+        if (f.interest.value === 'science' && c.category === 'science') c._score += weights.interest;
+        if (f.interest.value === 'construction' && c.category === 'engineering') c._score += weights.interest;
+        if (f.interest.value === 'tourism' && c.category === 'tourism') c._score += weights.interest;
+        if (f.interest.value === 'agriculture' && c.category === 'agriculture') c._score += weights.interest;
+      });
+      
+      const ranked = [...careersData].sort((a,b) => b._score - a._score);
+      const best = ranked.filter(c => c._score > 2);
+      
+      // Calculate compatibility percentages
+      const maxScore = Math.max(...ranked.map(c => c._score));
+      best.forEach(c => {
+        c._compatibility = Math.min(100, Math.round((c._score / maxScore) * 100));
+      });
+      
+      displayCareers(best.length ? best : ranked.slice(0,12));
+      careersListSection.scrollIntoView({behavior:'smooth'});
+      
+      // Save quiz to history
+      userProfile.quizHistory.push({
+        date: new Date().toISOString(),
+        results: best.slice(0,5).map(c => ({id: c.id, score: c._score}))
+      });
+      saveUserData();
+    }
+
+    /* ====================  ENHANCED FILTERING & SORTING  ==================== */
+    let currentFilter = 'all';
+    let searchTerm = '';
+    let currentSort = 'relevance';
+    let advancedFilters = {
+      minSalary: 0,
+      maxSalary: 5000000,
+      studyDuration: 'any'
+    };
+
+    function handleSearch(e) {
+      searchTerm = e.target.value.toLowerCase().trim();
+      filterAndDisplayCareers();
+    }
+
+    function handleFilter(e) {
+      filterButtons.forEach(b => b.classList.remove("active"));
+      e.target.classList.add("active");
+      currentFilter = e.target.dataset.category;
+      filterAndDisplayCareers();
+    }
+
+    function handleSort(e) {
+      document.querySelectorAll('.sort-btn').forEach(btn => btn.classList.remove('active'));
+      e.target.classList.add('active');
+      currentSort = e.target.dataset.sort;
+      filterAndDisplayCareers();
+    }
+
+    function applyAdvancedFilters() {
+      advancedFilters.minSalary = parseInt(document.getElementById('minSalary').value) || 0;
+      advancedFilters.maxSalary = parseInt(document.getElementById('maxSalary').value) || 5000000;
+      advancedFilters.studyDuration = document.getElementById('studyDuration').value;
+      filterAndDisplayCareers();
+    }
+
+    function filterAndDisplayCareers() {
+      let filtered = [...careersData];
+      
+      // Category filter
+      if (currentFilter !== 'all') {
+        filtered = filtered.filter(c => c.category === currentFilter);
+      }
+      
+      // Search filter
+      if (searchTerm) {
+        filtered = filtered.filter(c => 
+          c.title.toLowerCase().includes(searchTerm) ||
+          c.description.toLowerCase().includes(searchTerm) ||
+          c.tags.some(t => t.toLowerCase().includes(searchTerm))
+        );
+      }
+      
+      // Advanced filters
+      filtered = filtered.filter(c => {
+        const salaryMatch = parseSalary(c.salaryRange) >= advancedFilters.minSalary && 
+                           parseSalary(c.salaryRange) <= advancedFilters.maxSalary;
+        
+        let studyMatch = true;
+        if (advancedFilters.studyDuration === 'short') {
+          studyMatch = c.studyYears <= 2;
+        } else if (advancedFilters.studyDuration === 'medium') {
+          studyMatch = c.studyYears >= 3 && c.studyYears <= 4;
+        } else if (advancedFilters.studyDuration === 'long') {
+          studyMatch = c.studyYears >= 5;
+        }
+        
+        return salaryMatch && studyMatch;
+      });
+      
+      // Sorting
+      filtered.sort((a, b) => {
+        switch (currentSort) {
+          case 'salary':
+            return parseSalary(b.salaryRange) - parseSalary(a.salaryRange);
+          case 'demand':
+            const demandOrder = { 'very-high': 3, 'high': 2, 'medium': 1, 'low': 0 };
+            return demandOrder[b.demand] - demandOrder[a.demand];
+          case 'study':
+            return a.studyYears - b.studyYears;
+          case 'relevance':
+          default:
+            return (b._score || 0) - (a._score || 0);
+        }
+      });
+      
+      displayCareers(filtered);
+    }
+
+    function parseSalary(salaryString) {
+      const match = salaryString.match(/R(\d+(?:,\d+)*)/);
+      if (match) {
+        return parseInt(match[1].replace(/,/g, ''));
+      }
+      return 0;
+    }
+
+    /* ====================  CAREER DISPLAY FUNCTIONS  ==================== */
+    function displayCareers(careers){
+      careersContainer.innerHTML='';
+      if(careers.length===0){
+        noResults.style.display='block';
+        return;
+      }
+      noResults.style.display='none';
+      careers.forEach(c => careersContainer.appendChild(createCareerCard(c)));
+      updateSaveAndCompareButtons();
+    }
+
+    function createCareerCard(career){
+      const card=document.createElement("div");
+      card.className=`career-card ${career.category}`;
+      const colors={
+        healthcare:['#dc2626','#ef4444'],
+        technology:['#1e40af','#3b82f6'],
+        business:['#7c3aed','#8b5cf6'],
+        education:['#059669','#10b981'],
+        engineering:['#ea580c','#f97316'],
+        science:['#16a34a','#22c55e'],
+        creative:['#db2777','#ec4899'],
+        tourism:['#0ea5e9','#38bdf8'],
+        agriculture:['#ca8a04','#eab308']
+      };
+      const [c1,c2]=colors[career.category]||colors.technology;
+      card.style.background=`linear-gradient(135deg,${c1},${c2})`;
+      
+      // Compatibility badge for quiz results
+      const compatibilityBadge = career._compatibility ? 
+        `<div class="compatibility-badge">${career._compatibility}% Match</div>` : '';
+      
+      card.innerHTML=`
+        ${compatibilityBadge}
+        <div class="career-card-header">
+          <span class="career-icon">${career.icon}</span>
+          <h3>${career.title}</h3>
+        </div>
+        <div class="career-card-body">
+          <p class="career-description">${career.description}</p>
+          <div class="career-tags">${career.tags.map(t=>`<span class="career-tag">${t}</span>`).join('')}</div>
+          <div class="salary-range">${career.salaryRange}</div>
+          <div class="career-card-actions">
+            <button class="save-btn" data-career-id="${career.id}" onclick="saveCareer('${career.id}')">💾 Save</button>
+            <button class="compare-btn" data-career-id="${career.id}" onclick="addToCompare('${career.id}')">⚖️ Compare</button>
+          </div>
+        </div>`;
+      
+      card.addEventListener("click",(e) => {
+        if (!e.target.closest('.career-card-actions')) {
+          showCareerDetail(career);
+        }
+      });
+      return card;
+    }
+
+    function showCareerDetail(career){
+      const colors={
+        healthcare:['#dc2626','#ef4444'],
+        technology:['#1e40af','#3b82f6'],
+        business:['#7c3aed','#8b5cf6'],
+        education:['#059669','#10b981'],
+        engineering:['#ea580c','#f97316'],
+        science:['#16a34a','#22c55e'],
+        creative:['#db2777','#ec4899'],
+        tourism:['#0ea5e9','#38bdf8'],
+        agriculture:['#ca8a04','#eab308']
+      };
+      const [c1,c2]=colors[career.category]||colors.technology;
+      
+      // Quick facts
+      const quickFacts = `
+        <div class="quick-facts">
+          <div class="fact-card">
+            <h4>🚀 Growth Outlook</h4>
+            <p>${career.demand === 'very-high' ? 'Very High Demand' : career.demand === 'high' ? 'High Demand' : 'Steady Demand'}</p>
+          </div>
+          <div class="fact-card">
+            <h4>💼 Entry Level</h4>
+            <p>${career.progression[0].salary}</p>
+          </div>
+          <div class="fact-card">
+            <h4>🎓 Study Time</h4>
+            <p>${career.studyYears} years</p>
+          </div>
+          <div class="fact-card">
+            <h4>⭐ Experience Needed</h4>
+            <p>${career.progression[0].experience}</p>
+          </div>
+        </div>`;
+      
+      // Career progression
+      const careerProgression = career.progression ? `
+        <div class="career-progression">
+          <h3>📈 Career Progression</h3>
+          <div class="progression-track">
+            ${career.progression.map(step => `
+              <div class="progression-step">
+                <h4>${step.role}</h4>
+                <p>${step.experience}</p>
+                <p><strong>${step.salary}</strong></p>
+              </div>
+            `).join('')}
+          </div>
+        </div>` : '';
+      
+      // Related careers
+      const relatedCareers = career.relatedCareers ? `
+        <div class="info-card">
+          <h3>🔗 Related Careers</h3>
+          <div class="career-tags">
+            ${career.relatedCareers.map(id => {
+              const relatedCareer = careersData.find(c => c.id === id);
+              return relatedCareer ? `<span class="career-tag" onclick="showCareerDetail(careersData.find(c => c.id === '${id}'))" style="cursor:pointer;">${relatedCareer.title}</span>` : '';
+            }).join('')}
+          </div>
+        </div>` : '';
+
+      careerDetailSection.innerHTML=`
+        <button class="back-btn" onclick="hideCareerDetail()">← Back to Careers</button>
+        <div class="career-header ${career.category}" style="background:linear-gradient(135deg,${c1},${c2});">
+          <span class="career-icon">${career.icon}</span>
+          <h1>${career.title}</h1>
+          <p>${career.description}</p>
+          <div class="salary-range" style="background:rgba(255,255,255,.2);display:inline-block;margin-top:1rem;padding:.5rem 1rem;border-radius:6px;">${career.salaryRange}</div>
+          <div class="career-card-actions" style="margin-top:1rem;">
+            <button class="save-btn" data-career-id="${career.id}" onclick="saveCareer('${career.id}')">💾 Save</button>
+            <button class="compare-btn" data-career-id="${career.id}" onclick="addToCompare('${career.id}')">⚖️ Compare</button>
+          </div>
+        </div>
+        ${quickFacts}
+        ${careerProgression}
+        <div class="career-info-grid">
+          <div class="info-card"><h3>📚 Study Requirements</h3><ul>${career.requirements.map(r=>`<li>${r}</li>`).join('')}</ul></div>
+          <div class="info-card"><h3>🎓 Top South African Universities</h3><ul>${career.universities.map(u=>`<li>${u}</li>`).join('')}</ul></div>
+          <div class="info-card"><h3>📝 Matric Subjects Needed</h3><ul>${career.subjects.map(s=>`<li>${s}</li>`).join('')}</ul></div>
+          <div class="info-card"><h3>🎯 Career Path</h3><ul>${career.careerPath.map(p=>`<li>${p}</li>`).join('')}</ul></div>
+          <div class="info-card"><h3>💼 Work Environment</h3><p>${career.workEnvironment}</p></div>
+          <div class="info-card"><h3>🏷️ Skills & Specializations</h3><div class="career-tags">${career.tags.map(t=>`<span class="career-tag">${t}</span>`).join('')}</div></div>
+          ${relatedCareers}
+        </div>`;
+      
+      heroSection.style.display='none';
+      careersListSection.style.display='none';
+      careerDetailSection.style.display='block';
+      window.scrollTo(0,0);
+      updateSaveAndCompareButtons();
+    }
+
+    function hideCareerDetail(){
+      careerDetailSection.style.display='none';
+      heroSection.style.display='block';
+      careersListSection.style.display='block';
+      currentFilter = 'all';
+      searchInput.value = '';
+      filterAndDisplayCareers();
+      window.scrollTo(0,0);
+    }
+
+    /* ====================  NOTIFICATION SYSTEM  ==================== */
+    function showNotification(message) {
+      const notification = document.createElement('div');
+      notification.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: #10b981;
+        color: white;
+        padding: 1rem 1.5rem;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        z-index: 10000;
+        animation: slideIn 0.3s ease;
+      `;
+      notification.textContent = message;
+      document.body.appendChild(notification);
+      
+      setTimeout(() => {
+        notification.style.animation = 'slideOut 0.3s ease';
+        setTimeout(() => {
+          document.body.removeChild(notification);
+        }, 300);
+      }, 3000);
+    }
+
+    /* ====================  APP INITIALIZATION  ==================== */
+    const initialWelcomeScreen = document.getElementById("initialWelcomeScreen");
+    const mainAppContent = document.getElementById("mainAppContent");
+    const startAppButton = document.getElementById("startAppButton");
+    const searchInput = document.getElementById("searchInput");
+    const careersContainer = document.getElementById("careersContainer");
+    const noResults = document.getElementById("noResults");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const heroSection = document.getElementById("heroSection");
+    const careersListSection = document.getElementById("careersListSection");
+    const careerDetailSection = document.getElementById("careerDetailSection");
+
+    document.addEventListener("DOMContentLoaded", () => {
+      loadUserData();
+      displayCareers(careersData);
+      setupEventListeners();
+      startAppButton.addEventListener("click", handleStartApp);
+      
+      // Initialize quiz progress
+      document.getElementById('quizProgress').style.width = '100%';
+    });
+
+    function setupEventListeners(){
+      searchInput.addEventListener("input", handleSearch);
+      filterButtons.forEach(btn => btn.addEventListener("click", handleFilter));
+      document.getElementById("quizForm").addEventListener("submit", handleQuiz);
+      
+      // Sorting
+      document.querySelectorAll('.sort-btn').forEach(btn => {
+        btn.addEventListener('click', handleSort);
+      });
+      
+      // Advanced filters
+      document.getElementById('applyFilters').addEventListener('click', applyAdvancedFilters);
+      
+      // Compare section toggle
+      document.addEventListener('click', (e) => {
+        if (e.target.classList.contains('compare-section-toggle')) {
+          if (userProfile.compareList.length > 0) {
+            showComparison();
+          } else {
+            showNotification('Add careers to compare first!');
+          }
+        }
+      });
+    }
+
+    function handleStartApp() {
+      initialWelcomeScreen.style.display = 'none';
+      mainAppContent.style.display = 'block';
+    }
+
+    // Add CSS for notifications
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes slideIn {
+        from { transform: translateX(100%); opacity: 0; }
+        to { transform: translateX(0); opacity: 1; }
+      }
+      @keyframes slideOut {
+        from { transform: translateX(0); opacity: 1; }
+        to { transform: translateX(100%); opacity: 0; }
+      }
+    `;
+    document.head.appendChild(style);
+  </script>
+</body>
+</html>
